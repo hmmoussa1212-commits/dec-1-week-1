@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Universe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1f5e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<title>The Hadeer Universe · V7</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0f4ff;color:#111827;max-width:430px;margin:0 auto;min-height:100dvh;overflow-x:hidden;padding-bottom:96px}
+:root{--navy:#1a1f5e;--indigo:#3730a3;--violet:#6d28d9;--emerald:#059669;--gold:#d97706;--gold-b:#fbbf24;--card:#ffffffed;}
+.app{min-height:100dvh;background:linear-gradient(180deg,#0e1348 0%,#1a1f5e 20%,#f0f4ff 42%,#fff 100%)}
+/* HEAD */
+.focus-head{position:relative;min-height:185px;padding:28px 20px 22px;background:linear-gradient(160deg,#0b0f3a 0%,#1a1f5e 48%,#2d369e 100%);overflow:hidden}
+.focus-head:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 40%,rgba(217,119,6,.26) 0 58px,transparent 59px),radial-gradient(circle at 14% 74%,rgba(109,40,217,.15) 0 44px,transparent 45px)}
+.focus-head:after{content:"📚";position:absolute;right:-4px;top:-6px;font-size:76px;transform:rotate(-10deg);opacity:.18}
+.topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.circle-btn{width:52px;height:52px;border-radius:20px;border:none;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:23px;color:#fff;cursor:pointer}
+.bell-btn{position:relative}
+.notif-badge{position:absolute;right:-4px;top:-4px;background:var(--gold);color:#fff;border-radius:999px;font-size:11px;font-weight:950;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.hello{position:relative;z-index:1;margin-top:10px;color:#fff}
+.hello h1{font-size:27px;font-weight:800}
+.hello p{font-size:15px;font-weight:700;margin-top:2px;color:#a5b4fc}
+.week-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(217,119,6,.2);border:1px solid rgba(251,191,36,.38);border-radius:999px;padding:5px 13px;margin-top:9px;color:#fbbf24;font-size:12px;font-weight:900}
+/* DATE CARD */
+.date-card{margin:-16px 20px 18px;position:relative;z-index:3;background:var(--card);backdrop-filter:blur(20px);border-radius:24px;box-shadow:0 16px 38px rgba(26,31,94,.14);padding:15px}
+.date-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.date-cell{display:flex;gap:10px;align-items:center}
+.date-icon{font-size:24px}
+.date-cell b{display:block;font-size:16px;color:#111827}
+.date-cell span{display:block;font-size:12px;color:var(--indigo);font-weight:800;margin-top:2px}
+.date-cell.hijri{border-left:1px solid #e5e7eb;padding-left:14px}
+.date-cell.hijri span{color:var(--gold)}
+.clock{text-align:center;margin-top:10px;padding-top:9px;border-top:1px solid #e5e7eb;color:#555;font-size:14px;font-weight:700}
+/* BANNER */
+.focus-banner{margin:0 20px 16px;border-radius:22px;background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;padding:16px;display:flex;align-items:center;gap:13px;box-shadow:0 6px 20px rgba(55,48,163,.08)}
+.focus-banner .bn-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#eef2ff;font-size:24px;flex-shrink:0}
+.focus-banner p{font-size:16px;line-height:1.45;color:var(--navy);font-style:italic;font-weight:700}
+/* SEMESTER ALERT */
+.semester-alert{margin:0 16px 16px;background:linear-gradient(135deg,var(--navy),var(--indigo));border-radius:22px;padding:16px;color:#fff;box-shadow:0 10px 26px rgba(26,31,94,.22)}
+.semester-alert h3{font-size:16px;font-weight:900;margin-bottom:8px}
+.class-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 13px;margin-bottom:6px}
+.class-pill .cp-day{color:#fbbf24;font-size:11px;margin-bottom:2px;font-weight:900}
+.class-pill .cp-name{color:#fff;font-size:13px;font-weight:900}
+.class-pill .cp-note{color:#a5b4fc;font-size:11px;margin-top:2px}
+/* WEEK OVERVIEW */
+.week-overview{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 10px 26px rgba(26,31,94,.07)}
+.week-overview h2{color:var(--navy);margin-bottom:10px;font-size:17px}
+.week-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.week-stat{background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;border-radius:16px;padding:12px;text-align:center}
+.ws-num{font-size:24px;font-weight:950;color:var(--navy)}
+.ws-label{font-size:11px;color:var(--indigo);font-weight:900;margin-top:2px}
+/* TABS */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:rgba(240,244,255,.92);backdrop-filter:blur(14px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:none;min-width:66px;border-radius:17px;padding:9px 7px;background:rgba(255,255,255,.85);color:var(--navy);font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,.06);cursor:pointer;font-size:13px;transition:all .2s}
+.tab-btn small{display:block;font-size:10px;color:var(--indigo);margin-top:2px}
+.tab-btn.active{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.tab-btn.active small{color:#a5b4fc}
+.tab-btn.weekend{background:linear-gradient(135deg,#fef9c3,#fef3c7)}
+.tab-btn.weekend.active{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff}
+.tab-btn.weekend.active small{color:#fef3c7}
+.tab-btn.class-day{background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
+.tab-btn.class-day.active{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+/* DAY PANELS */
+.day-panel{display:none}
+.day-panel.active{display:block}
+.main-card{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 16px 38px rgba(0,0,0,.07)}
+.today-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}
+.today-title h2{font-size:29px;color:var(--navy);font-weight:800}
+.today-title p{font-size:12px;color:#6b7280;font-weight:700;margin-top:2px}
+.mode-pill{border:1.5px solid #c7d2fe;background:#eef2ff;border-radius:999px;padding:9px 12px;color:var(--navy);font-weight:900;font-size:12px;white-space:nowrap;cursor:default}
+.mode-pill.gold{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.mode-pill.violet{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6}
+/* HERO */
+.hero-task{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;border:1px solid #c7d2fe;border-radius:20px;padding:14px;margin-bottom:13px;background:linear-gradient(135deg,#eef2ff,#f0f9ff)}
+.hero-icon{width:58px;height:58px;border-radius:50%;background:#eef2ff;display:grid;place-items:center;font-size:30px}
+.hero-task span{font-size:12px;color:var(--indigo);font-weight:900}
+.hero-task h3{font-size:16px;color:#111827;margin-top:3px;line-height:1.25}
+.hero-task p{font-size:11.5px;color:#4b5563;margin-top:3px;line-height:1.35}
+.hero-count{font-size:11px;color:var(--navy);border:1px solid #c7d2fe;border-radius:999px;padding:7px 9px;font-weight:900;background:#eef2ff;white-space:nowrap}
+/* QUICK GRID */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.quick-grid button{border:1px solid #c7d2fe;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#fefce8);padding:9px 4px;font-size:21px;color:var(--navy);font-weight:900;cursor:pointer}
+.quick-grid button:active{transform:scale(.95)}
+.quick-grid span{display:block;font-size:10px;margin-top:3px;color:var(--navy)}
+/* NOW-NEXT */
+.now-next{display:grid;grid-template-columns:1fr 1fr;border:1px solid #c7d2fe;background:#eef2ff;border-radius:20px;overflow:hidden;margin-bottom:13px}
+.now-next>div{padding:12px}
+.now-next>div:first-child{border-right:1px solid #c7d2fe}
+.now-next b{display:block;font-size:14px;margin-bottom:3px}
+.now-next span{font-size:12px;color:#374151}
+/* STRIPS */
+.class-strip{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #ddd6fe;border-radius:16px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.class-strip .cs-icon{font-size:22px}
+.class-strip .cs-text{font-size:13px;font-weight:900;color:#5b21b6}
+.class-strip .cs-note{font-size:11px;color:#7c3aed;margin-top:2px}
+.social-strip{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #6ee7b7;border-radius:16px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.social-strip .ss-icon{font-size:22px}
+.social-strip .ss-text{font-size:13px;font-weight:900;color:var(--emerald)}
+.social-strip .ss-note{font-size:11px;color:#10b981;margin-top:2px}
+.mfva-strip{background:linear-gradient(135deg,#fefce8,#fef9c3);border:1px solid #fcd34d;border-radius:16px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.mfva-strip .ms-icon{font-size:22px}
+.mfva-strip .ms-text{font-size:13px;font-weight:900;color:#92400e}
+.mfva-strip .ms-note{font-size:11px;color:#b45309;margin-top:2px}
+/* PROGRESS */
+.progress-label{font-size:11px;color:var(--indigo);font-weight:900;margin-bottom:3px}
+.progress-bar-wrap{background:#e5e7eb;border-radius:999px;height:6px;margin-bottom:13px;overflow:hidden}
+.progress-bar{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--indigo),var(--gold-b));transition:width .5s}
+/* TASKS */
+.task-row{position:relative;display:grid;grid-template-columns:44px 64px 11px 1fr 26px;gap:9px;align-items:center;min-height:68px;border-radius:17px;border:1.5px solid #e5e7eb;margin-bottom:7px;padding:8px;background:#fff;cursor:pointer;transition:all .2s}
+.task-row input{display:none}
+.task-row.work{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-color:#a5b4fc}
+.task-row.study{background:linear-gradient(135deg,#fefce8,#fef3c7);border-color:#fcd34d}
+.task-row.social{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border-color:#6ee7b7}
+.task-row.spiritual{background:linear-gradient(135deg,#fdf4ff,#f5f3ff);border-color:#e9d5ff}
+.task-row.class-row{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd;border-width:2px}
+.task-row:has(input:checked){opacity:.5;filter:saturate(.6)}
+.task-row:has(input:checked) .task-title{text-decoration:line-through;color:#9ca3af}
+.task-row:has(input:checked) .custom-cb{background:linear-gradient(135deg,var(--indigo),var(--navy));border-color:transparent}
+.task-row:has(input:checked) .custom-cb::after{opacity:1;transform:rotate(45deg) scale(1)}
+.task-row.missed-state{opacity:.46;filter:saturate(.4) sepia(.18)}
+.task-row.missed-state .task-title{text-decoration:line-through;color:#9ca3af}
+.task-row.missed-state .custom-cb{background:linear-gradient(135deg,#ef4444,#b91c1c);border-color:transparent}
+.task-row.missed-state .custom-cb::after{content:'×';position:absolute;left:4px;top:1px;width:auto;height:auto;border:none;font-size:14px;font-weight:900;color:#fff;opacity:1;transform:none}
+.miss-btn{position:absolute;right:36px;top:50%;transform:translateY(-50%);border:none;background:transparent;font-size:14px;cursor:pointer;opacity:0;transition:opacity .2s;padding:4px;color:#ef4444;font-weight:900;border-radius:8px;line-height:1}
+.task-row:hover .miss-btn,.task-row.missed-state .miss-btn{opacity:1}
+.task-row.missed-state .miss-btn{color:#b91c1c}
+.miss-tooltip{position:absolute;bottom:calc(100% + 6px);right:0;background:#1f2937;color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:5px 9px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s;z-index:10}
+.task-row:hover .miss-tooltip{opacity:1}
+.task-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.7);font-size:19px}
+.task-time{font-size:11px;font-weight:950;color:var(--indigo);text-align:right;line-height:1.3}
+.task-dot{width:10px;height:10px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 3px rgba(55,48,163,.14);flex-shrink:0}
+.task-main{min-width:0}
+.task-title{font-size:14px;font-weight:950;color:#1e293b;line-height:1.25;transition:color .2s}
+.task-note{font-size:11px;color:#4b5563;line-height:1.3;margin-top:2px}
+.custom-cb{width:25px;height:25px;border-radius:7px;border:2px solid #d1d5db;background:#fff;flex-shrink:0;position:relative;transition:all .2s}
+.custom-cb::after{content:'';position:absolute;left:6px;top:2px;width:7px;height:12px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;opacity:0;transform:rotate(45deg) scale(.6);transition:all .2s}
+.task-row.work .custom-cb{border-color:#a5b4fc}
+.task-row.study .custom-cb{border-color:#fcd34d}
+.task-row.social .custom-cb{border-color:#6ee7b7}
+.task-row.spiritual .custom-cb{border-color:#c4b5fd}
+.task-row.class-row .custom-cb{border-color:#7c3aed}
+/* CARDS */
+.card-section{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.card-section h2{color:var(--navy);margin-bottom:9px;font-size:17px}
+/* WATER */
+.water-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.water-drop{font-size:25px;cursor:pointer;transition:transform .2s;opacity:.28;line-height:1}
+.water-drop.filled{opacity:1;transform:scale(1.08)}
+.water-label{margin-top:7px;font-size:12px;color:var(--indigo);font-weight:800}
+/* PRAYERS */
+.prayer-grid-list{display:flex;flex-direction:column;gap:7px;margin:9px 0}
+.prayer-row{display:flex;align-items:center;justify-content:space-between;background:#f5f3ff;border:1px solid #e9d5ff;border-radius:13px;padding:10px 13px}
+.pr-name{font-size:14px;font-weight:900;color:var(--navy)}
+.pr-time{font-size:12px;color:var(--indigo);font-weight:700}
+.pr-check{width:28px;height:28px;border-radius:8px;border:2px solid #c4b5fd;background:#fff;cursor:pointer;display:grid;place-items:center;font-size:13px;transition:all .2s}
+.pr-check.done{background:linear-gradient(135deg,var(--violet),var(--indigo));border-color:transparent;color:#fff}
+/* SPIRITUAL GRID */
+.spiritual-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.spiritual-item{background:#f5f3ff;border:1px solid #e9d5ff;border-radius:16px;padding:12px;text-align:center}
+.si-icon{font-size:26px;margin-bottom:3px}
+.spiritual-item label{display:block;font-size:12px;color:#7c3aed;font-weight:900;margin-bottom:5px}
+.spiritual-item input{width:100%;border:1px solid #e9d5ff;border-radius:9px;padding:6px 7px;font-size:13px;text-align:center;background:#fff}
+/* WORK CHECK */
+.work-check-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.wc-btn{border:none;border-radius:16px;padding:13px 9px;font-weight:900;font-size:13px;cursor:pointer}
+.wc-yes{background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:var(--emerald);border:1.5px solid #6ee7b7}
+.wc-no{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1.5px solid #fcd34d}
+.wc-yes.sel{background:linear-gradient(135deg,var(--emerald),#047857);color:#fff;border-color:transparent}
+.wc-no.sel{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;border-color:transparent}
+/* COMMUTE */
+.commute-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.commute-btn{border:1px solid #e5e7eb;border-radius:13px;padding:9px 5px;background:#fff;font-size:11.5px;font-weight:800;color:#374151;cursor:pointer;text-align:center}
+.commute-btn.sel{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;border-color:transparent}
+.commute-icon{font-size:20px;display:block;margin-bottom:2px}
+/* MIDDAY */
+.midday-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;box-shadow:0 6px 18px rgba(55,48,163,.07)}
+.midday-card h2{color:var(--navy);margin-bottom:6px;font-size:17px}
+.midday-quote{font-size:13.5px;color:#374151;line-height:1.6;font-style:italic;margin-bottom:9px;padding:10px;background:rgba(255,255,255,.6);border-radius:13px;border-left:3px solid var(--indigo)}
+.textarea-field{width:100%;border:1px solid #c7d2fe;border-radius:14px;padding:11px;margin-top:7px;font-family:inherit;font-size:14px;background:#fff;min-height:78px;resize:vertical;color:#111827}
+.textarea-field:focus{outline:2px solid var(--indigo);border-color:transparent}
+/* WINS */
+.wins-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#fefce8,#fef3c7);border:1px solid #fcd34d;box-shadow:0 7px 22px rgba(217,119,6,.09)}
+.wins-card h2{color:#92400e;margin-bottom:4px;font-size:17px}
+.win-cat-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.win-cat-btn{border:1.5px solid #fcd34d;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.6);color:#92400e;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.win-cat-btn.active{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;border-color:transparent}
+.win-suggest-box{background:rgba(255,255,255,.75);border:1.5px solid rgba(245,158,11,.3);border-radius:18px;padding:14px;margin-bottom:11px;min-height:84px;display:flex;align-items:center;gap:13px}
+.wsg-icon{font-size:34px;flex-shrink:0}
+.wsg-text{font-size:14px;font-weight:900;color:#78350f;line-height:1.35}
+.wsg-cat{font-size:11px;color:#92400e;margin-top:3px;font-weight:800}
+.win-action-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.win-gen-btn{border:none;border-radius:15px;padding:12px;background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;font-weight:950;font-size:14px;cursor:pointer}
+.win-log-btn{border:none;border-radius:15px;padding:12px;background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;font-weight:950;font-size:14px;cursor:pointer}
+.win-log-btn:disabled{opacity:.4;cursor:not-allowed}
+.win-type-row{display:flex;gap:7px;align-items:center;margin-bottom:14px}
+.win-type-row input{flex:1;border:1.5px solid #fcd34d;border-radius:13px;padding:9px 11px;font-size:14px;background:rgba(255,255,255,.75);color:#111827}
+.win-type-row button{border:none;border-radius:13px;padding:9px 13px;background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;font-weight:950;cursor:pointer}
+.win-list{display:flex;flex-direction:column;gap:7px;max-height:270px;overflow-y:auto}
+.win-item{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.7);border-radius:13px;padding:9px 11px;border:1px solid rgba(245,158,11,.2);animation:winPop .3s ease}
+@keyframes winPop{from{transform:translateY(-6px);opacity:0}to{transform:translateY(0);opacity:1}}
+.wi-icon{font-size:19px;flex-shrink:0}
+.wi-text{font-size:13px;font-weight:800;color:#78350f;flex:1;min-width:0}
+.wi-day{font-size:11px;color:#92400e;white-space:nowrap}
+.wi-del{border:none;background:transparent;color:#d97706;font-size:16px;cursor:pointer;padding:0 2px;flex-shrink:0}
+/* REFLECTION */
+.reflect-card{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.reflect-card h2{color:var(--navy);margin-bottom:9px;font-size:17px}
+.day-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}
+.score-item{background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;border-radius:14px;padding:11px;text-align:center}
+.si-num{font-size:21px;font-weight:950;color:var(--navy)}
+.si-label{font-size:10px;color:var(--indigo);font-weight:900;margin-top:2px}
+.summary-btn{width:100%;border:none;border-radius:16px;padding:12px;background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;font-weight:950;font-size:14px;margin-top:11px;cursor:pointer}
+/* FUN CARDS */
+.fun-card{margin:0 16px 16px;padding:16px;border-radius:26px;box-shadow:0 7px 22px rgba(0,0,0,.06)}
+.fun-card.luck{background:linear-gradient(135deg,#ecfdf5,#fefce8);border:1px solid #6ee7b7}
+.fun-card.crazy{background:linear-gradient(135deg,#fdf4ff,#fef3c7);border:1px solid #e9d5ff}
+
+.future-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border:1px solid #c7d2fe;box-shadow:0 7px 22px rgba(55,48,163,.08)}
+.future-card h2{color:var(--navy);font-size:17px;margin-bottom:5px}
+.future-sub{font-size:13px;color:#4b5563;line-height:1.45;margin-bottom:10px}
+.future-out{background:rgba(255,255,255,.78);border-radius:18px;padding:15px;margin:10px 0;font-size:14px;font-weight:800;color:#1e293b;line-height:1.55;min-height:100px;border-left:4px solid var(--violet);display:none}
+.future-out.show{display:block}
+.future-tag{display:inline-block;font-size:11px;font-weight:950;color:#5b21b6;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.future-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.future-btn{border:none;border-radius:15px;padding:12px;font-weight:950;font-size:13px;cursor:pointer}
+.future-primary{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+.future-secondary{background:rgba(255,255,255,.75);color:var(--navy);border:1px solid #c7d2fe}
+.fun-title-luck{color:var(--emerald);font-size:17px;margin-bottom:5px}
+.fun-title-crazy{color:#7c3aed;font-size:17px;margin-bottom:5px}
+.fun-out{background:rgba(255,255,255,.75);border-radius:14px;padding:13px;margin:9px 0;font-size:14px;font-weight:800;color:#1e293b;line-height:1.5;font-style:italic;display:none}
+.fun-out.show{display:block}
+.fun-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.fun-btn{border:none;border-radius:14px;padding:11px;font-weight:950;font-size:13px;cursor:pointer}
+.luck-btn{background:linear-gradient(135deg,var(--emerald),#047857);color:#fff}
+.crazy-btn{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+.copy-btn{background:rgba(255,255,255,.7);color:var(--navy);border:1px solid #e5e7eb}
+/* POPUP */
+#taskPopup{position:fixed;bottom:108px;left:50%;transform:translateX(-50%) translateY(20px);z-index:99999;max-width:340px;width:calc(100% - 32px);background:rgba(255,255,255,.97);border-radius:22px;box-shadow:0 18px 46px rgba(26,31,94,.2);padding:16px 16px 13px;display:flex;gap:13px;align-items:flex-start;border-left:5px solid var(--indigo);opacity:0;pointer-events:none;transition:opacity .34s,transform .34s cubic-bezier(.34,1.56,.64,1)}
+#taskPopup.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#taskPopup.hide{opacity:0;transform:translateX(-50%) translateY(16px)}
+.tp-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--indigo),var(--navy));display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.tp-body{flex:1;min-width:0}
+.tp-task{font-size:12px;font-weight:900;color:var(--indigo);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-quote{font-size:14px;font-weight:800;color:#1e293b;line-height:1.4}
+.tp-author{font-size:11px;color:#6b7280;margin-top:3px;font-style:italic}
+.tp-close{border:none;background:transparent;font-size:18px;color:#9ca3af;cursor:pointer;padding:0;line-height:1;flex-shrink:0;align-self:flex-start}
+.tp-bar{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--gold-b));border-radius:0 0 0 22px;animation:tpBar 4s linear forwards}
+@keyframes tpBar{from{width:100%}to{width:0}}
+#taskPopup.cat-spiritual{border-left-color:#7c3aed}
+#taskPopup.cat-spiritual .tp-icon{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+#taskPopup.cat-spiritual .tp-task{color:#7c3aed}
+#taskPopup.cat-study{border-left-color:var(--gold)}
+#taskPopup.cat-study .tp-icon{background:linear-gradient(135deg,var(--gold),#b45309)}
+#taskPopup.cat-study .tp-task{color:#92400e}
+#taskPopup.cat-social{border-left-color:var(--emerald)}
+#taskPopup.cat-social .tp-icon{background:linear-gradient(135deg,var(--emerald),#047857)}
+#taskPopup.cat-social .tp-task{color:var(--emerald)}
+#taskPopup.cat-class{border-left-color:var(--violet)}
+#taskPopup.cat-class .tp-icon{background:linear-gradient(135deg,var(--violet),#4c1d95)}
+#taskPopup.cat-class .tp-task{color:#5b21b6}
+/* OVERLAYS */
+.overlay-bg{position:fixed;inset:0;background:rgba(26,31,94,.22);backdrop-filter:blur(5px);z-index:99990;display:none}
+.overlay-bg.show{display:block}
+.opening-overlay{position:fixed;inset:0;background:rgba(26,31,94,.46);backdrop-filter:blur(12px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
+.opening-overlay.hide{display:none}
+.opening-card{background:rgba(255,255,255,.97);border-radius:30px;padding:26px;text-align:center;max-width:360px;width:100%;box-shadow:0 18px 52px rgba(0,0,0,.2)}
+.oc-emoji{font-size:50px;margin-bottom:11px}
+.oc-title{font-size:23px;color:var(--navy);font-weight:800;margin-bottom:7px}
+.oc-text{font-size:15px;line-height:1.65;color:#4b5563;margin-bottom:17px}
+.side-menu{position:fixed;left:0;top:0;bottom:0;width:82%;max-width:316px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);z-index:99991;border-top-right-radius:24px;border-bottom-right-radius:24px;box-shadow:16px 0 46px rgba(0,0,0,.14);padding:16px 13px;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease}
+.side-menu.show{transform:translateX(0)}
+.side-close{border:none;width:40px;height:40px;border-radius:50%;background:#eef2ff;color:var(--navy);font-size:21px;cursor:pointer}
+.side-title{font-size:16px;font-weight:950;color:var(--navy);margin:13px 7px 14px}
+.menu-section{font-size:11px;color:var(--indigo);text-transform:uppercase;letter-spacing:1px;font-weight:950;margin:14px 7px 7px}
+.menu-item{width:100%;border:none;background:transparent;display:flex;align-items:center;gap:11px;padding:11px 9px;border-radius:14px;color:#1e293b;font-size:14px;font-weight:800;text-align:left;cursor:pointer}
+.menu-item:hover{background:linear-gradient(135deg,#eef2ff,#fefce8)}
+.menu-icon{font-size:20px;width:24px;text-align:center}
+.notif-panel{position:fixed;right:11px;top:82px;width:calc(100% - 22px);max-width:386px;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);z-index:99992;border-radius:24px;box-shadow:0 18px 52px rgba(0,0,0,.16);padding:15px;display:none}
+.notif-panel.show{display:block}
+.np-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.np-head h3{font-size:17px;color:var(--navy)}
+.notif-item{display:grid;grid-template-columns:46px 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #eef2ff}
+.ni-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#eef2ff;border:1px solid #c7d2fe}
+.ni-title{font-size:13px;font-weight:950;color:#1e293b}
+.ni-body{font-size:12px;color:#4b5563;line-height:1.3;margin-top:1px}
+.ni-time{font-size:10px;color:#9ca3af;white-space:nowrap}
+.ni-dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);margin:4px auto 0}
+.notif-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.na-btn{border:none;border-radius:13px;padding:10px 7px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#eef2ff,#fefce8);color:var(--navy);cursor:pointer}
+.na-btn.primary{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.summary-overlay{position:fixed;inset:0;background:rgba(26,31,94,.34);backdrop-filter:blur(10px);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:20px}
+.summary-overlay.show{display:flex}
+.summary-card{background:rgba(255,255,255,.97);border-radius:30px 30px 0 0;padding:22px;width:100%;max-width:430px;max-height:82vh;overflow-y:auto;box-shadow:0 -8px 38px rgba(0,0,0,.18)}
+.summary-card h2{color:var(--navy);font-size:19px;margin-bottom:13px}
+.sum-section{margin-bottom:13px}
+.sum-section h3{font-size:12px;color:var(--indigo);font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+.sum-task{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:13px;color:#374151}
+.st-done{color:var(--emerald)}
+.primary-btn{border:none;border-radius:999px;padding:12px 21px;background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;font-weight:950;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(55,48,163,.24)}
+.confetti-dot{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:cFall 1s ease forwards}
+@keyframes cFall{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(58px) scale(.4);opacity:0}}
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top-left-radius:22px;border-top-right-radius:22px;box-shadow:0 -7px 26px rgba(0,0,0,.09);display:grid;grid-template-columns:repeat(6,1fr);padding:9px 5px 13px;z-index:30}
+.bottom-nav button{border:none;background:transparent;color:var(--indigo);font-size:20px;font-weight:900;cursor:pointer}
+.bottom-nav span{display:block;font-size:10px;margin-top:2px;color:var(--navy)}
+
+.future-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border:1px solid #c4b5fd;box-shadow:0 7px 22px rgba(55,48,163,.08)}
+.future-card h2{color:var(--navy);font-size:17px;margin-bottom:5px}
+.future-card p{font-size:13px;color:#4c1d95;margin-bottom:9px;line-height:1.45}
+.future-out{background:rgba(255,255,255,.78);border-radius:16px;padding:14px;margin:9px 0;font-size:14px;font-weight:800;color:#1e293b;line-height:1.55;font-style:italic;display:none;border-left:4px solid var(--violet)}
+.future-out.show{display:block}
+.future-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.future-btn{border:none;border-radius:14px;padding:11px;font-weight:950;font-size:13px;cursor:pointer}
+.future-main{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+.future-secret{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.future-copy{background:rgba(255,255,255,.75);color:var(--navy);border:1px solid #e5e7eb}
+
+@media(max-width:380px){.task-row{grid-template-columns:38px 56px 10px 1fr 23px}.task-title{font-size:13px}}
+
+.pattern-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0}
+.email-status-ok{color:#059669}
+.inline-note{font-size:12px;font-weight:800;color:#b45309;margin-top:8px;min-height:1em}
+.next-prayer{text-align:center;margin-top:6px;font-size:13px;font-weight:800;color:var(--violet)}
+.due-banner{margin:0 16px 12px;border-radius:16px;padding:11px 14px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:13px;line-height:1.45}
+.due-banner.warn{background:#eef2ff;border-color:#c7d2fe;color:var(--navy)}
+.week-nav{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;margin-bottom:10px;align-items:center}
+.week-nav button{border:1px solid #c7d2fe;border-radius:12px;min-height:44px;background:#eef2ff;color:var(--navy);font-weight:900;font-size:15px;cursor:pointer}
+.week-nav button:disabled{opacity:.55;cursor:default}
+.tab-btn.today{outline:2px solid var(--gold-b);outline-offset:-2px}
+.add-task{margin-top:8px;border:1px dashed #c7d2fe;border-radius:16px;padding:10px 12px;background:#f8faff}
+.add-task summary{cursor:pointer;font-weight:900;color:var(--indigo);font-size:13px}
+.at-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:9px}
+.at-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--indigo)}
+.at-grid input,.at-grid select,.at-title,.dl-form input,.dl-form select,.rt-block input,.rt-block select{width:100%;min-height:42px;border:1px solid #c7d2fe;border-radius:11px;padding:8px 10px;font-size:16px;background:#fff;color:#111827}
+.at-title{margin-top:8px}
+.extra-list{margin-top:8px;display:grid;gap:6px}
+.extra-item,.dl-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:8px 10px;font-size:13px}
+.extra-item span{flex:1}
+.extra-item button,.dl-del{border:none;background:transparent;color:#b91c1c;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.dl-row{margin-bottom:7px}.dl-row>div{flex:1;min-width:0}.dl-row b{display:block;font-size:14px;color:#1e293b}.dl-row small{color:#6b7280;font-weight:700}
+.dl-row.soon{border-color:#fdba74;background:#fff7ed}.dl-row.soon small{color:#c2410c}
+.dl-row.done{opacity:.55}.dl-row.done b{text-decoration:line-through}
+.dl-check{width:30px;height:30px;border-radius:9px;border:2px solid #c4b5fd;background:#fff;color:#fff;font-weight:900;cursor:pointer;flex:none}
+.dl-row.done .dl-check{background:var(--violet);border-color:transparent}
+.dl-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.dl-form input#dlTitle{grid-column:1/-1}
+.dl-btn{border:1px solid #c7d2fe;border-radius:12px;min-height:40px;padding:8px 12px;background:#eef2ff;color:var(--navy);font-weight:900;font-size:13px;cursor:pointer}
+.dl-btn.danger{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.muted{font-size:12px;color:#6b7280;line-height:1.45;margin-top:8px}
+.cfi-top{display:flex;align-items:baseline;gap:8px}.cfi-top b{font-size:32px;color:var(--navy)}.cfi-top span{font-weight:800;color:var(--indigo)}
+.cfi-bar{height:12px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:8px 0}.cfi-bar.small{height:7px}
+.cfi-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo),var(--gold-b));border-radius:999px;transition:width .5s}
+.cfi-line{font-size:13px;color:#374151;margin-top:6px}.cfi-done{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:9px;font-size:13px;color:#065f46;margin:8px 0}
+.cfi-edit{margin-top:10px}.cfi-edit summary{cursor:pointer;font-weight:900;color:var(--indigo);font-size:13px}
+.tr-metric{margin-bottom:14px}.tr-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.tr-head span{color:#6b7280;font-weight:700}
+.tr-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;height:84px;align-items:end}
+.tr-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.tr-col i{display:block;background:#c7d2fe;border-radius:6px 6px 2px 2px;min-height:0}
+.tr-col.cur i{background:linear-gradient(180deg,var(--gold-b),var(--gold))}
+.tr-col small{font-size:10px;color:#6b7280;margin-top:3px}
+.rt-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 4px}
+.rt-days button{min-height:40px;border:1px solid #c7d2fe;border-radius:10px;background:#fff;font-weight:900;color:var(--navy);font-size:12px;cursor:pointer}
+.rt-days button.on{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.rt-block{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;gap:6px;margin-top:6px}
+.rt-block select{grid-column:1/3}.rt-block button{grid-row:1;grid-column:3;border:none;background:transparent;color:#b91c1c;font-size:20px;cursor:pointer}
+.rt-actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}.rt-actions .summary-btn{margin-top:0}
+#uBackupNote{background:#ffffff1a;border-radius:12px;padding:8px 10px}
+@media(max-width:380px){.at-grid,.dl-form{grid-template-columns:1fr}}
+</style>
+<style>#universeHome{max-width:1100px;margin:auto;padding:12px 16px 60px}#universeNav{position:sticky;top:0;z-index:90;display:flex;gap:10px;justify-content:center;background:#17243e;padding:12px}#universeNav button{border:0;border-radius:12px;padding:12px 20px;background:#f4dfb5;color:#17243e;font-weight:800;cursor:pointer}.uShortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin:16px 0}.uShortcuts button{min-height:48px;background:white!important;color:#17243e!important;border:1px solid #d7dce5!important}#universe article{scroll-margin-top:85px}[hidden]{display:none!important}</style></head>
+<body>
+<!-- OPENING OVERLAY -->
+<div class="opening-overlay" id="openingOverlay">
+  <div class="opening-card">
+    <div class="oc-emoji">🌙</div>
+    <div class="oc-title">Your week</div>
+    <p class="oc-text">Your week is built from your routine: classes, study blocks and Cairo prayer times. بِسْمِ اللهِ — focused, balanced, and sustainable.</p>
+    <button class="primary-btn" onclick="document.getElementById('openingOverlay').classList.add('hide');try{localStorage.setItem('wk1dec26opened','1')}catch(e){}">Start the Week 🌙</button>
+  </div>
+</div>
+
+<!-- SIDE MENU -->
+<div class="overlay-bg" id="sideOverlay" onclick="closeMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <button class="side-close" onclick="closeMenu()">×</button>
+  <div class="side-title" id="sideTitle">This week 🎯</div>
+  <div class="menu-section">Navigate</div>
+  <button class="menu-item" onclick="closeMenu();goTop()"><span class="menu-icon">🏠</span>Home</button>
+  <button class="menu-item" onclick="closeMenu();goTo('.week-overview')"><span class="menu-icon">📊</span>Week Overview</button>
+  <button class="menu-item" onclick="closeMenu();goTo('.main-card')"><span class="menu-icon">☀️</span>Today's Plan</button>
+  <div class="menu-section">Track</div>
+  <button class="menu-item" onclick="closeMenu();goTo('#waterCard')"><span class="menu-icon">💧</span>Water Tracker</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#spiritCard')"><span class="menu-icon">🙏</span>Prayer Tracker</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#winsCard')"><span class="menu-icon">🏆</span>Quick Wins</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#deadlineCard')"><span class="menu-icon">📌</span>Deadlines</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#cfiCard')"><span class="menu-icon">🛡️</span>CFI Progress</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#trendsCard')"><span class="menu-icon">📈</span>Weekly Trends</button>
+  <div class="menu-section">Reflect</div>
+  <button class="menu-item" onclick="closeMenu();goTo('#reflectCard')"><span class="menu-icon">📝</span>Day Reflection</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#middayCard')"><span class="menu-icon">🌿</span>Mid-day Check-in</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#pattern-detector')"><span class="menu-icon">⚠️</span>Pattern Detector</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#emailSelfCard')"><span class="menu-icon">📩</span>Email to Future Me</button>
+  <div class="menu-section">Fun</div>
+  <button class="menu-item" onclick="closeMenu();goTo('#luckCard')"><span class="menu-icon">🍀</span>Check Your Luck</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#crazyCard')"><span class="menu-icon">🎲</span>Crazy Idea</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#futureSelfCard')"><span class="menu-icon">🔮</span>Future Self</button>
+  <div class="menu-section">Setup</div>
+  <button class="menu-item" onclick="closeMenu();goTo('#routineCard')"><span class="menu-icon">⚙️</span>My Routine</button>
+  <button class="menu-item" onclick="closeMenu();goTo('#backupCard')"><span class="menu-icon">💾</span>Backup</button>
+</aside>
+
+<!-- NOTIFICATIONS -->
+<div class="overlay-bg" id="notifOverlay" onclick="closeNotif()"></div>
+<section class="notif-panel" id="notifPanel">
+  <div class="np-head"><h3>📚 Reminders</h3><button class="na-btn" onclick="closeNotif()" style="padding:5px 11px">Close</button></div>
+  <div id="notifList"></div>
+  <div class="notif-actions">
+    <button class="na-btn primary" onclick="reqNotif()">Enable 🔔</button>
+    <button class="na-btn" onclick="closeNotif()">Close</button>
+  </div>
+  <p style="margin-top:9px;font-size:11px;color:#6b7280;line-height:1.45">Enabling lets this app show a notification when a reminder time arrives while the app is open.</p>
+  <p id="notifStatus" style="margin-top:6px;font-size:12px;font-weight:800;color:var(--indigo)"></p>
+</section>
+
+<!-- SUMMARY OVERLAY -->
+<div class="summary-overlay" id="summaryOverlay">
+  <div class="summary-card">
+    <h2>📋 Today's Summary</h2>
+    <div id="summaryContent"></div>
+    <button class="primary-btn" style="width:100%;margin-top:13px" onclick="document.getElementById('summaryOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<!-- TASK POPUP -->
+<div id="taskPopup" role="status" aria-live="polite">
+  <div class="tp-icon" id="tpIcon">✅</div>
+  <div class="tp-body">
+    <div class="tp-task" id="tpTask">Task completed</div>
+    <div class="tp-quote" id="tpQuote">Keep going, Hadeer.</div>
+    <div class="tp-author" id="tpAuthor"></div>
+  </div>
+  <button class="tp-close" onclick="closePopup()">×</button>
+</div>
+
+<div class="app">
+
+<!-- HEADER -->
+<header class="focus-head">
+  <div class="topbar">
+    <button class="circle-btn" onclick="openMenu()">☰</button>
+    <button class="circle-btn bell-btn" onclick="openNotif()">🔔<span class="notif-badge" id="notifBadge">4</span></button>
+  </div>
+  <div class="hello">
+    <h1>Hi, Hadeer 🌙</h1>
+    <p id="helloSub">Focus Mode</p>
+  </div>
+  <div class="week-badge" id="weekBadge"></div>
+</header>
+
+<!-- DATE CARD -->
+<section class="date-card">
+  <div class="date-grid">
+    <div class="date-cell"><div class="date-icon">🗓️</div><div><b id="gregDate">29 Nov 2026</b><span id="gregDay">Sunday</span></div></div>
+    <div class="date-cell hijri"><div class="date-icon">🌙</div><div><b id="hijriDate">20 Jumada II</b><span id="hijriYear">1448 AH</span></div></div>
+  </div>
+  <div class="clock">🕐 <span id="clockNow">--:--</span> · Cairo, Egypt</div>
+  <div class="next-prayer" id="nextPrayer"></div>
+</section>
+
+<!-- BANNER -->
+<section class="focus-banner">
+  <div class="bn-icon">📖</div>
+  <p id="bannerQuote">FMVA: done. CFI Risk: begun. Two class nights: ready. You are building, Hadeer.</p>
+</section>
+
+<div class="due-banner" id="dueBanner" hidden></div>
+<div class="due-banner warn" id="backupBanner" hidden></div>
+
+<!-- CLASS ALERT -->
+<section class="semester-alert" id="classAlert" hidden></section>
+
+<!-- WEEK OVERVIEW -->
+<section class="week-overview">
+  <div class="week-nav"><button id="weekPrev" onclick="shiftWeek(-1)" aria-label="Previous week">‹</button><button id="weekNow" onclick="shiftWeek(0)">This week</button><button id="weekNext" onclick="shiftWeek(1)" aria-label="Next week">›</button></div>
+  <h2 id="weekTitle">📊 This Week at a Glance</h2>
+  <div class="week-stat-grid">
+    <div class="week-stat"><div class="ws-num" id="totalDone">0</div><div class="ws-label">Tasks Done</div></div>
+    <div class="week-stat"><div class="ws-num" id="studyHrs">0h</div><div class="ws-label">Study Hours</div></div>
+    <div class="week-stat"><div class="ws-num" id="classCount">0/2</div><div class="ws-label">Classes</div></div>
+  </div>
+</section>
+
+<!-- DEADLINES -->
+<section class="card-section" id="deadlineCard">
+  <h2>📌 Deadlines</h2>
+  <div id="deadlineList"></div>
+  <div class="dl-form">
+    <select id="dlCourse" aria-label="Course"></select>
+    <input id="dlDate" type="date" aria-label="Due date">
+    <input id="dlTitle" placeholder="What's due? e.g. Assignment 1" aria-label="What's due">
+  </div>
+  <button class="summary-btn" onclick="addDeadline()">Add deadline</button>
+  <p class="muted" id="dlMsg">A 1-hour prep task is added 2 days before each due date.</p>
+</section>
+
+<!-- CFI -->
+<section class="card-section" id="cfiCard">
+  <h2>🛡️ CFI Risk Progress</h2>
+  <div id="cfiBody"></div>
+</section>
+
+<!-- TABS -->
+<nav class="tabs" id="dayTabs"></nav>
+
+<main class="main-card">
+<div id="dayPanels"></div>
+
+
+<!-- WATER -->
+<section class="card-section" id="waterCard">
+  <h2>💧 Water Tracker</h2>
+  <div class="water-label" id="waterLabel">Goal: 8 glasses · Tap each drop</div>
+  <div class="water-row" id="waterDrops"></div>
+</section>
+
+<!-- PRAYER -->
+<section class="card-section" id="spiritCard">
+  <h2>🙏 Prayer & Spiritual Tracker · Cairo</h2>
+  <div class="prayer-grid-list" id="prayerList"></div>
+  <div class="spiritual-grid">
+    <div class="spiritual-item"><div class="si-icon">📖</div><label>Quran Pages</label><input type="number" min="0" placeholder="0" id="quranPages" oninput="saveReflect()"></div>
+    <div class="spiritual-item"><div class="si-icon">📿</div><label>Zekr Sets</label><input type="number" min="0" placeholder="0" id="zekrSets" oninput="saveReflect()"></div>
+    <div class="spiritual-item"><div class="si-icon">💚</div><label>Sadaqa ✓</label><input type="text" placeholder="Done ✓" id="sadaqaDone" oninput="saveReflect()"></div>
+    <div class="spiritual-item"><div class="si-icon">🤲</div><label>Good Deed</label><input type="text" placeholder="Today's deed" id="goodDeed" oninput="saveReflect()"></div>
+  </div>
+</section>
+
+<!-- WORK CHECK -->
+<section class="card-section" id="workCard">
+  <h2>💼 Work Hours Check</h2>
+  <p style="font-size:13px;color:#4b5563;line-height:1.55;margin-bottom:5px">Did you leave work at 5 PM? On Monday and Thursday class starts at 6 with a 1-hour commute — non-negotiable. On other days, your CFI Risk and debrief blocks depend on it.</p>
+  <div class="work-check-btns">
+    <button class="wc-btn wc-yes" id="wcYes" onclick="setWorkCheck('yes')">✅ Left at 5 PM</button>
+    <button class="wc-btn wc-no" id="wcNo" onclick="setWorkCheck('no')">⚠️ Stayed late</button>
+  </div>
+  <p class="inline-note" id="workNote"></p>
+</section>
+
+<!-- COMMUTE -->
+<section class="card-section" id="commuteCard">
+  <h2>🚗 Commute — What did you use the time for?</h2>
+  <div class="commute-grid">
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🛡️</span>Risk Audio</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📋</span>Class Review</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🎧</span>Podcast</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📞</span>Called someone</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🙏</span>Dhikr</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">💭</span>Planning</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🤔</span>Deep thinking</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📵</span>Resting</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🎵</span>Music</button>
+  </div>
+</section>
+
+<!-- MIDDAY -->
+<section class="midday-card" id="middayCard">
+  <h2>⏰ Mid-Day Check-In</h2>
+  <div class="midday-quote" id="middayQuote">With every hardship comes ease. — Quran 94:5. You finished FMVA, Hadeer. You are not starting from zero.</div>
+  <textarea class="textarea-field" placeholder="How are you feeling mid-day? What needs your attention?" id="middayText" oninput="saveReflect()"></textarea>
+</section>
+
+<!-- QUICK WINS -->
+<section class="wins-card" id="winsCard">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+    <h2 style="margin:0">🏆 Quick Win Generator</h2>
+    <span id="winCount" style="font-size:12px;font-weight:900;color:#92400e;background:rgba(255,255,255,.6);border-radius:999px;padding:4px 10px">0 wins</span>
+  </div>
+  <p style="font-size:13px;color:#78350f;margin-bottom:11px">Pick a category → get a win → log it. 🎯</p>
+  <div class="win-cat-row">
+    <button class="win-cat-btn active" onclick="selCat(this,'all')">✨ All</button>
+    <button class="win-cat-btn" onclick="selCat(this,'study')">🛡️ Study</button>
+    <button class="win-cat-btn" onclick="selCat(this,'class')">🎓 Class</button>
+    <button class="win-cat-btn" onclick="selCat(this,'work')">💼 Work</button>
+    <button class="win-cat-btn" onclick="selCat(this,'spiritual')">🌙 Spirit</button>
+    <button class="win-cat-btn" onclick="selCat(this,'social')">🤝 Social</button>
+    <button class="win-cat-btn" onclick="selCat(this,'health')">💧 Health</button>
+  </div>
+  <div class="win-suggest-box" id="winBox">
+    <div class="wsg-icon" id="wsgIcon">🎯</div>
+    <div><div class="wsg-text" id="wsgText">Tap Generate to get your first win suggestion!</div><div class="wsg-cat" id="wsgCat"></div></div>
+  </div>
+  <div class="win-action-row">
+    <button class="win-gen-btn" onclick="genWin()">🎲 Generate</button>
+    <button class="win-log-btn" id="logBtn" onclick="logSug()" disabled>✅ Log this Win</button>
+  </div>
+  <div class="win-type-row">
+    <input type="text" id="winInput" placeholder="Or type your own win…" onkeydown="if(event.key==='Enter')addWin()">
+    <button onclick="addWin()">+ Add</button>
+  </div>
+  <div style="font-size:11px;color:#92400e;font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px" id="winListLabel">This Week's Wins (0)</div>
+  <div class="win-list" id="winList"></div>
+  <div id="confettiZone" style="position:relative;height:0;overflow:visible;pointer-events:none"></div>
+</section>
+
+<!-- REFLECTION -->
+<section class="reflect-card" id="reflectCard">
+  <h2>📝 Day Reflection</h2>
+  <div class="day-score-grid">
+    <div class="score-item"><div class="si-num" id="fmvaScore">0h</div><div class="si-label">Study hrs</div></div>
+    <div class="score-item"><div class="si-num" id="classScore">0/2</div><div class="si-label">Classes</div></div>
+    <div class="score-item"><div class="si-num" id="prayerScore">0</div><div class="si-label">Prayers</div></div>
+    <div class="score-item"><div class="si-num" id="doneScore">0</div><div class="si-label">Tasks Done</div></div>
+  </div>
+<section style="background:#f0f4ff;padding:14px;border-radius:12px;margin:10px 0;display:grid;gap:9px;font-size:13px">
+<h3>Life beyond the checklist</h3><p>Choose what matters today. Rest is not a debt. These are optional and excluded from task scores.</p>
+<label>Hours slept last night <input id="sleepHrs" type="number" min="0" max="14" step="0.5" inputmode="decimal" oninput="saveReflect()" style="width:100%;padding:8px"></label>
+<label>Energy today <select data-personal onchange="saveState()"><option value="">Choose</option><option>Low — essentials only</option><option>Steady</option><option>High</option></select></label>
+<label>One meaningful outcome <input data-personal oninput="saveState()" style="width:100%;padding:8px" placeholder="What would make today enough?"></label>
+<label><input type="checkbox" data-personal onchange="saveState()"> Ate regularly and took hydration breaks</label>
+<label><input type="checkbox" data-personal onchange="saveState()"> Time with Sokr / family / myself</label>
+<label><input type="checkbox" data-personal onchange="saveState()"> Protected a boundary or delegated appropriately</label>
+<label><input type="checkbox" data-personal onchange="saveState()"> Rested without needing to justify it</label>
+<label>What is mine to own — and what is not? <textarea data-personal oninput="saveState()" class="textarea-field"></textarea></label>
+<details><summary>Weekly direction · optional</summary><p>CFI Risk Management Specialization: Starting progress: 1/9 core courses (11%); Basel III 33% complete. Sun resume Basel III; Wed continue lessons and practice; Fri continue; Sat finish assessment and begin next course if time allows. Target 2/9 core courses. Check your CFI dashboard and resume from your actual progress. Target 5.5 hours, not a quota.</p><p>Career: select one high-impact credit/governance outcome, confirm the Monday Turkey session, and reserve 20 minutes Saturday for career reflection. IFRS 9 remains a later December option.</p><p>Class nights: morning prep is optional; return to sleep after Fajr if needed. Aim for adequate total sleep. Keep Tuesday social and Friday evening free. Birthday reflection: one thing to release, one to cultivate before 12 December.</p></details>
+<button type="button" onclick="goTo('#backupCard')" style="padding:8px">Backup options ↓</button><small>Data stays in this browser unless you export or email it. Avoid confidential work or client details. Prayer times and Hijri dates are supplied estimates; verify locally.</small></section>
+  <textarea class="textarea-field" placeholder="What did you complete today? What are you proud of?" id="reflectText" oninput="saveReflect()"></textarea>
+  <textarea class="textarea-field" style="margin-top:7px" placeholder="What carries over to tomorrow?" id="carryText" oninput="saveReflect()"></textarea>
+  <button class="summary-btn" onclick="showSummary()">📋 View Today's Summary</button>
+</section>
+
+
+
+<!-- FUTURE SELF -->
+<section class="future-card" id="futureSelfCard">
+  <h2>🔮 Message from Future Hadeer</h2>
+  <p class="future-sub">Encouragement, small secrets, and direct advice from the version of you who already crossed this stage.</p>
+  <div class="future-out" id="futureSelfOut"></div>
+  <div class="future-btns">
+    <button class="future-btn future-primary" onclick="genFutureSelf()">🔮 Get future-self message</button>
+    <button class="future-btn future-secondary" onclick="copyFun('futureSelfOut')">Copy</button>
+  </div>
+</section>
+
+
+<!-- LUCK -->
+<section class="fun-card luck" id="luckCard">
+  <h2 class="fun-title-luck">🍀 Check Your Luck</h2>
+  <p style="font-size:13px;color:#065f46;margin-bottom:7px">A gentle message for this moment, Hadeer.</p>
+  <div class="fun-out" id="luckOut"></div>
+  <div class="fun-btns">
+    <button class="fun-btn luck-btn" onclick="genLuck()">🍀 Check my luck</button>
+    <button class="fun-btn copy-btn" onclick="copyFun('luckOut')">Copy</button>
+  </div>
+</section>
+
+<!-- CRAZY -->
+<section class="fun-card crazy" id="crazyCard">
+  <h2 class="fun-title-crazy">🎲 Do Something Crazy</h2>
+  <p style="font-size:13px;color:#5b21b6;margin-bottom:7px">A spontaneous idea to shake up the week.</p>
+  <div class="fun-out" id="crazyOut"></div>
+  <div class="fun-btns">
+    <button class="fun-btn crazy-btn" onclick="genCrazy()">🎲 Generate idea</button>
+    <button class="fun-btn copy-btn" onclick="copyFun('crazyOut')">Copy</button>
+  </div>
+</section>
+
+
+<!-- PATTERN DETECTOR -->
+<section class="card-section" id="pattern-detector">
+  <h2>⚠️ Pattern Detector</h2>
+  <p style="font-size:13px;color:#4b5563;line-height:1.55">What problem keeps showing up in different clothes? Tap the ones you noticed this week.</p>
+  <div class="pattern-grid" id="patternGrid">
+    <button class="commute-btn" data-p="people" onclick="togPattern(this)"><span class="commute-icon">👥</span>People</button>
+    <button class="commute-btn" data-p="communication" onclick="togPattern(this)"><span class="commute-icon">💬</span>Communication</button>
+    <button class="commute-btn" data-p="delegation" onclick="togPattern(this)"><span class="commute-icon">🔀</span>Delegation</button>
+    <button class="commute-btn" data-p="boundary" onclick="togPattern(this)"><span class="commute-icon">🚧</span>Boundary</button>
+    <button class="commute-btn" data-p="expectation" onclick="togPattern(this)"><span class="commute-icon">🎯</span>Expectation</button>
+    <button class="commute-btn" data-p="timing" onclick="togPattern(this)"><span class="commute-icon">⏱️</span>Timing</button>
+  </div>
+  <textarea class="textarea-field" id="patternText" placeholder="Did something drain your energy this week? What was it?" oninput="saveReflect()"></textarea>
+</section>
+
+<!-- TRENDS -->
+<section class="card-section" id="trendsCard">
+  <h2>📈 Weekly Trends</h2>
+  <div id="trendsBody"></div>
+</section>
+
+<!-- BACKUP -->
+<section class="card-section" id="backupCard">
+  <h2>💾 Backup</h2>
+  <p class="muted" id="backupStatus" style="margin-top:0"></p>
+  <div class="at-grid"><button class="summary-btn" style="margin-top:0" onclick="exportAll()">Download backup</button><button class="dl-btn" onclick="copyBackup()">Copy backup text</button></div>
+  <label class="muted" style="display:block">Restore from a backup file <input type="file" accept="application/json" onchange="importAll(this)" style="display:block;margin-top:6px"></label>
+  <p class="muted" id="backupMsg" aria-live="polite"></p>
+</section>
+
+<!-- ROUTINE -->
+<section class="card-section" id="routineCard">
+  <h2>⚙️ My Routine</h2>
+  <p class="muted" style="margin-top:0">Every week is built from this. Prayer times are calculated for Cairo for each date.</p>
+  <div id="routineBody"></div>
+</section>
+
+<!-- EMAIL TO SELF SECTION -->
+<section id="emailSelfCard" class="card-section" style="background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;">
+  <h2>📩 Send to Future Hadeer</h2>
+  <p style="font-size:13px;color:#374151;line-height:1.55;margin-bottom:10px">
+    Create a pre-filled email from this app. Your phone will open the email app, then you press Send.
+  </p>
+
+  <label style="font-size:12px;font-weight:900;color:var(--navy);display:block;margin-bottom:5px">Personal email</label>
+  <input id="futureEmailTo" type="email" placeholder="your.personal@email.com"
+    style="width:100%;border:1.5px solid #c7d2fe;border-radius:13px;padding:10px 11px;font-size:14px;background:#fff;margin-bottom:10px">
+
+  <textarea id="futureEmailExtra" class="textarea-field" placeholder="Optional note to Future Hadeer..."></textarea>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+    <button class="summary-btn" onclick="emailTodaySummary()">Email Today's Summary</button>
+    <button class="summary-btn" onclick="emailWeeklyReflection()">Email Weekly Reflection</button>
+    <button class="summary-btn" onclick="emailFutureSelfMsg()">Email Future Self Message</button>
+    <button class="summary-btn" onclick="emailEvidenceWall()">Email Evidence Wall</button>
+  </div>
+
+  <p id="emailSelfStatus" style="margin-top:9px;font-size:12px;font-weight:800;color:var(--indigo)"></p>
+</section>
+
+</div><!-- .app -->
+<nav class="bottom-nav">
+  <button onclick="goTop()">🏠<span>Home</span></button>
+  <button onclick="goTo('.main-card')">☀️<span>Today</span></button>
+  <button onclick="goTo('#spiritCard')">🌙<span>Prayer</span></button>
+  <button onclick="goTo('#winsCard')">🏆<span>Wins</span></button>
+  <button onclick="goTo('#reflectCard')">📝<span>Reflect</span></button>
+  <button onclick="document.getElementById('homeU')?.click()">✨<span>Universe</span></button>
+</nav>
+<script>
+/* ══ PLANNER ENGINE · builds any week from the routine ══ */
+const DAY_KEYS=['sun','mon','tue','wed','thu','fri','sat'];
+const DAY_NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let WEEK_START='2026-11-29',DAY_META={},PRAYERS_BY_DAY={},MIDDAY={},G={};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ── dates ── */
+const isoD=iso=>new Date(iso+'T12:00:00Z');
+const toIso=d=>d.toISOString().slice(0,10);
+const addDays=(iso,n)=>{const d=isoD(iso);d.setUTCDate(d.getUTCDate()+n);return toIso(d)};
+const weekOf=iso=>addDays(iso,-isoD(iso).getUTCDay());
+const daysBetween=(a,b)=>Math.round((isoD(b)-isoD(a))/86400000);
+const shortDate=iso=>{const d=isoD(iso);return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]};
+function cairoISO(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,x)=>(a[x.type]=x.value,a),{});return `${p.year}-${p.month}-${p.day}`;}
+function cairoMinutes(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((a,x)=>(a[x.type]=x.value,a),{});return (+p.hour)*60+(+p.minute);}
+function weekLabel(ws=WEEK_START){const w=isoD(addDays(ws,3));return `Week ${Math.ceil(w.getUTCDate()/7)} · ${MONTHS_LONG[w.getUTCMonth()]}`;}
+function weekRange(ws=WEEK_START){const e=addDays(ws,6);return `${shortDate(ws)} – ${shortDate(e)} ${isoD(e).getUTCFullYear()}`;}
+
+/* ── time ── */
+const fmt=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h>=12?' PM':' AM')};
+const toMin=s=>{const [h,m]=String(s).split(':').map(Number);return (h||0)*60+(m||0)};
+const toHHMM=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const dur=m=>m%60?(m>=60?Math.floor(m/60)+' hr '+(m%60)+' min':(m%60)+' min'):(m/60)+(m===60?' hr':' hrs');
+
+/* ── prayer times · Cairo · Egyptian General Authority (Fajr 19.5°, Isha 17.5°), DST-aware ── */
+function cairoOffset(iso){try{const v=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',timeZoneName:'shortOffset'}).formatToParts(isoD(iso)).find(p=>p.type==='timeZoneName').value;const m=v.match(/GMT([+-]\d+)/);return m?+m[1]:2;}catch(e){return 2}}
+function prayerTimes(iso){
+  const [y0,m0,d]=iso.split('-').map(Number);let y=y0,m=m0;const lat=30.0444,lng=31.2357,tz=cairoOffset(iso),r=Math.PI/180;
+  if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+  const J=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5-lng/(15*24)+0.5,D=J-2451545;
+  const mod=(a,b)=>((a%b)+b)%b;const g=mod(357.529+0.98560028*D,360),q=mod(280.459+0.98564736*D,360);
+  const L=mod(q+1.915*Math.sin(g*r)+0.02*Math.sin(2*g*r),360),e=23.439-0.00000036*D;
+  const RA=mod(Math.atan2(Math.cos(e*r)*Math.sin(L*r),Math.cos(L*r))/r/15,24);const dec=Math.asin(Math.sin(e*r)*Math.sin(L*r))/r;
+  const noon=12-(mod(q/15-RA+12,24)-12),adj=tz-lng/15;
+  const T=a=>Math.acos((-Math.sin(a*r)-Math.sin(dec*r)*Math.sin(lat*r))/(Math.cos(dec*r)*Math.cos(lat*r)))/r/15;
+  const asr=-Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*r)))/r;const mn=h=>Math.round(h*60);
+  return {Fajr:mn(noon-T(19.5)+adj),Dhuhr:mn(noon+adj+1/60),Asr:mn(noon+T(asr)+adj),Maghrib:mn(noon+T(0.833)+adj),Isha:mn(noon+T(17.5)+adj)};
+}
+function hijri(iso){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).formatToParts(isoD(addDays(iso,G.hijriAdjust||0)));const o=p.reduce((a,x)=>(a[x.type]=x.value,a),{});return `${o.day} ${o.month} ${String(o.year).replace(/\D/g,'')} AH`;}catch(e){return ''}}
+
+/* ── global store: routine, deadlines, CFI, summaries, backup ── */
+const DEFAULT_ROUTINE={workStart:540,workEnd:1020,commute:60,wake:315,sleep:1320,restWake:375,cert:'CFI',
+ days:{
+  sun:{kind:'work',morning:'early',blocks:[{t:350,title:'CFI Risk — 45 min',type:'study',note:'Continue your current CFI course.'},{t:1170,title:'QBA Prep for Monday — 45 min',type:'study',note:'Readings and slides for tomorrow.'},{t:1230,title:'Plan the Week — 15 min',type:'work',note:'Check deadlines and confirm plans.'}]},
+  mon:{kind:'class',morning:'early',cls:{name:'QBA',start:1080,end:1260,icon:'📊'},blocks:[{t:350,title:'QBA Prep — 45 min',type:'study',note:'Skim tonight\'s readings. Write 2 questions to ask.'}]},
+  tue:{kind:'work',morning:'rest',blocks:[]},
+  wed:{kind:'work',morning:'early',blocks:[{t:350,title:'CFI Risk — 45 min',type:'study',note:'One section, done properly.'},{t:1155,title:'QBA Debrief — 1 hr',type:'study',note:'One-page summary of Monday\'s class. Check what is due.'},{t:1220,title:'CFI Risk — 1 hr',type:'study',note:'Lessons and practice questions.'}]},
+  thu:{kind:'class',morning:'early',cls:{name:'Strategic Management',start:1080,end:1260,icon:'♟️'},blocks:[{t:350,title:'Strategic Management Prep — 45 min',type:'study',note:'Skim tonight\'s readings. Write 2 questions to ask.'}]},
+  fri:{kind:'off',morning:'rest',wakeAgain:450,blocks:[{t:510,title:'Surah Al-Kahf + Salawat',type:'spiritual',note:'Read what you can before the study block.'},{t:540,title:'Strategic Management Debrief — 1 hr',type:'study',note:'One-page summary while it is fresh.'},{t:600,title:'CFI Risk — 1 hr',type:'study',note:'Continue your current CFI course.'},{t:780,title:'Friday Lunch + Rest',type:'work',note:'Eat slowly. No laptop.'},{t:900,title:'MBA Assignments & Readings — 1.5 hrs',type:'study',note:'Whatever is due next.'},{t:1035,title:'Free Evening',type:'social',note:'Family, friends or complete rest — guilt-free.'}]},
+  sat:{kind:'off',morning:'rest',wakeAgain:450,blocks:[{t:540,title:'CFI Risk Deep Block — 2 hrs',type:'study',note:'The biggest block of the week. Phone in another room.'},{t:720,title:'Errands / Family / Rest',type:'social',note:'Whatever refills you.'},{t:900,title:'QBA Prep for Monday — 1 hr',type:'study',note:'So Sunday night stays light.'},{t:1035,title:'Free Time',type:'social',note:'Rest, family, or a call with someone you love.'},{t:1170,title:'Weekly Review + Backup — 30 min',type:'work',note:'What worked, what slipped. Download your backup.'}]}
+ }};
+function loadGlobal(){
+  try{G=JSON.parse(localStorage.getItem('hp_global')||'{}')}catch(e){G={}}
+  G.routine??=JSON.parse(JSON.stringify(DEFAULT_ROUTINE));G.deadlines??=[];G.summary??={};G.hijriAdjust??=0;
+  G.cfi??={done:1,total:9,pct:33,courseHrs:6,course:'Basel III and Risk Management',log:{}};
+}
+function saveGlobal(){try{localStorage.setItem('hp_global',JSON.stringify(G))}catch(e){}}
+
+/* ── build one day ── */
+function buildDay(dk,iso){
+  const R=G.routine,day=R.days[dk]||{kind:'off',morning:'rest',blocks:[]},P=prayerTimes(iso),rows=[],add=(t,type,icon,title,note,extra)=>rows.push({t,type,icon,title,note,extra});
+  const isFri=dk==='fri',work=day.kind!=='off',cls=day.kind==='class'?day.cls:null;
+  const leave=R.workStart-R.commute-15,home=R.workEnd+R.commute;
+  // morning
+  if(day.morning==='rest'){const w=day.wakeAgain||R.restWake;add(P.Fajr,'spiritual','📖','Fajr Prayer & Back to Rest',`Pray on time, then rest again until ${fmt(w)}.`);add(w,'spiritual','⏰','Wake Up Again','Fajr is done. Easy start.');}
+  else if(P.Fajr+30<R.wake){add(P.Fajr,'spiritual','📖','Fajr Prayer & Back to Rest',`Pray on time, then rest until ${fmt(R.wake)}.`);add(R.wake,'spiritual','🚿','Wake Up Again & Shower','Fajr is done. Start with intention, not pressure.');}
+  else{add(P.Fajr-10,'spiritual','⏰','Wake Up for Fajr',`Fajr is at ${fmt(P.Fajr)} — wake straight into wudu, no snooze.`);add(P.Fajr,'spiritual','📖','Fajr Prayer + Morning Zekr','Pray on time. Morning adhkar while the house is quiet.');}
+  if(work){
+    add(leave-65,'work',cls?'🎒':'👔',cls?'Prepare for Work + Pack Class Bag':'Prepare for Work',cls?`Laptop, charger, water and packed food — home around ${fmt(cls.end+R.commute)}.`:'Breakfast, bag, and work readiness.');
+    add(leave,'work','🚗',`Commute to Work — ${dur(R.commute)}`,'Light review, a podcast, or quiet zekr.');
+    add(R.workStart,'work','💼',cls?`Work — leave at ${fmt(R.workEnd)} sharp`:`Work — ${fmt(R.workStart).replace(':00','')} to ${fmt(R.workEnd).replace(':00','')}`,cls?`Class at ${fmt(cls.start)}. Close open items 15 min before leaving.`:'Professional execution. Work stays priority #1.');
+    if(cls){
+      add(R.workEnd,'work','🚌',`Commute to Class — ${dur(R.commute)}`,'Eat the packed snack on the way.');
+      add(cls.start,'class-row','🎓',`${cls.name} — Class ${dur(cls.end-cls.start)}`,'Full presence, structured notes, ask at least one question.');
+      add(cls.end,'work','🚌',`Commute Home — ${dur(R.commute)}`,'Light audio only. Voice-note 3 takeaways.');
+      add(cls.end+R.commute,'work','🍽️','Home — Light Dinner','Something light. No laptop.');
+    }else{
+      add(R.workEnd,'work','🚌',`Commute Home — ${dur(R.commute)}`,'Set tonight\'s one objective.');
+      add(home+35,'work','🍽️','Dinner + Reset','Eat, rest, then the evening block.');
+    }
+  }
+  // prayers with context-aware notes
+  const where=t=>cls&&t>=cls.start-5&&t<cls.end?'at the class break':work&&t>=R.workEnd-20&&t<R.workEnd?'before leaving':work&&t>=R.workStart&&t<R.workEnd?'at the office':work&&t>=R.workEnd&&t<(cls?cls.start:home)?'on the way or as soon as you arrive':cls&&t>=cls.end&&t<cls.end+R.commute?'as soon as you are home':'';
+  for(const [n,ic] of [['Dhuhr','🙏'],['Asr','🙏'],['Maghrib','🌅'],['Isha','🌙']]){
+    const t=P[n];if(isFri&&n==='Dhuhr'){add(Math.floor((t-45)/5)*5,'spiritual','🕌','Prepare / Leave for Jumu\'ah',`Dhuhr is at ${fmt(t)}. Arrive calm.`);add(t,'spiritual','🕌','Jumu\'ah Prayer','Listen fully.');continue;}
+    const w=where(t);add(t,'spiritual',ic,w==='before leaving'?`${n} Prayer — before leaving`:w==='at the class break'?`${n} Prayer — at the class break`:`${n} Prayer`,w?`Pray ${w}.`:'Pause and reset.');
+  }
+  for(const b of day.blocks||[])add(b.t,b.type,b.type==='study'?(b.title.includes(R.cert)?'🛡️':'📚'):b.type==='social'?'🌿':b.type==='spiritual'?'📿':'🗓️',b.title,b.note||'');
+  for(const [i,x] of (state.extras||[]).entries())if(x.day===dk)add(x.t,x.type,x.type==='social'?'🤝':x.type==='study'?'📚':'⭐',x.title,x.note||'Added this week.',i);
+  // deadlines → prep + due tasks
+  for(const d of G.deadlines)if(!d.done){
+    if(d.due===iso)add(off(day,480),'study','📌',`Due today: ${d.course} — ${d.title}`,'Submit, then celebrate. 🎉');
+    if(addDays(d.due,-2)===iso)add(off(day,cls?345:1140),'study','📌',`Work on: ${d.course} — ${d.title} — 1 hr`,`Due ${shortDate(d.due)}. Added automatically.`);
+  }
+  // night
+  const sleep=cls?cls.end+R.commute+45:R.sleep,nextK=DAY_KEYS[(DAY_KEYS.indexOf(dk)+1)%7],next=R.days[nextK]||{};
+  if(!cls)add(sleep-15,'spiritual','📵','Devices Off','Start the sleep buffer.');
+  add(sleep,'work','😴','Sleep — Protected',next.morning==='rest'?`Sleep by ${fmt(sleep)}. Tomorrow: Fajr, then rest again.`:`Sleep by ${fmt(sleep)}. Tomorrow starts around ${fmt(Math.min(R.wake,prayerTimes(addDays(iso,1)).Fajr-10))}.`);
+  rows.sort((a,b)=>a.t-b.t);
+  // de-duplicate titles inside a day (keys are day:title)
+  const seen={};for(const r of rows){if(seen[r.title])r.title+=` (${++seen[r.title]})`;else seen[r.title]=1;}
+  return {rows,day,cls,P};
+}
+const off=(day,t)=>t;
+
+/* ── render the whole week ── */
+function heroFor(dk,b){
+  const {day,cls}=b,studies=(day.blocks||[]).filter(x=>x.type==='study').map(x=>x.title.split(' — ')[0]);
+  const extras=(state.extras||[]).filter(x=>x.day===dk);
+  if(cls)return {icon:cls.icon||'🎓',span:'Class night 🎓',h3:`Work → ${cls.name} ${fmt(cls.start).replace(':00','')}–${fmt(cls.end).replace(':00','')}`,p:`Leave at ${fmt(G.routine.workEnd)} sharp, class until ${fmt(cls.end)}, home around ${fmt(cls.end+G.routine.commute)}. Pack food and keep the evening simple.`,pill:['violet','🎓 Class Night'],tab:'🎓',style:'background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd'};
+  if(day.kind==='off')return {icon:dk==='fri'?'🕌':'🌿',span:dk==='fri'?'Sacred + strategic 🌟':'Recharge + plan 🌿',h3:(dk==='fri'?'Jumu\'ah + ':'')+([...new Set(studies)].join(' + ')||'Rest'),p:'Study in the morning, rest in the afternoon and evening.',pill:['gold',dk==='fri'?'🕌 Jumu\'ah':'🌿 Recharge'],tab:dk==='fri'?'🕌':'🌿',style:'background:linear-gradient(135deg,#fefce8,#fef3c7);border-color:#fcd34d'};
+  const soc=extras.find(x=>x.type==='social');
+  return {icon:soc?'🤝':studies.length?'📘':'💼',span:day.morning==='rest'?'Recovery morning 😴':'Workday 💼',h3:['Work',...new Set(studies),...extras.map(x=>x.title.split(' — ')[0])].join(' + '),p:day.morning==='rest'?'Rest after Fajr after last night\'s class, then a normal workday.':'Morning block before work, evening block after Isha.',pill:['',soc?'🤝 Social':studies.length?'📘 Study':'💼 Work'],tab:soc?'🤝':studies.length?'📘':'💼',style:soc?'background:linear-gradient(135deg,#ecfdf5,#fefce8);border-color:#6ee7b7':''};
+}
+function renderWeek(){
+  DAY_META={};PRAYERS_BY_DAY={};MIDDAY={};
+  let tabs='',panels='',alerts='';const today=cairoISO();
+  DAY_KEYS.forEach((dk,i)=>{
+    const iso=addDays(WEEK_START,i),b=buildDay(dk,iso),h=heroFor(dk,b);
+    DAY_META[dk]={label:DAY_NAMES[i],date:shortDate(iso),iso,year:isoD(iso).getUTCFullYear(),hijri:hijri(iso)};
+    PRAYERS_BY_DAY[dk]=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(n=>({name:n,time:fmt(b.P[n])}));
+    MIDDAY[dk]=b.cls?`Class night. Leave on time, eat on the way, be fully present. Home late is the plan, not a failure.`:b.day.kind==='off'?'Study block first, then real rest. Rest is part of the plan.':b.day.morning==='rest'?'Slept after Fajr? Good. Today is lighter on purpose.':'One focused block before work, one after Isha. Then stop.';
+    const st=b.rows.filter(r=>r.type==='study').reduce((s,r)=>s+parseHrs(r.title),0);
+    const morning=b.rows.find(r=>r.t<G.routine.workStart&&r.type==='study'),eve=b.rows.filter(r=>r.t>=G.routine.workEnd&&(r.type==='study'||r.type==='class-row'||r.type==='social'));
+    if(b.cls)alerts+=`<div class="class-pill"><div class="cp-day">${DAY_NAMES[i].toUpperCase()} ${shortDate(iso).toUpperCase()}</div><div class="cp-name">${esc(b.cls.icon||'🎓')} ${esc(b.cls.name)}</div><div class="cp-note">Leave work ${fmt(G.routine.workEnd)} · ${dur(G.routine.commute)} commute · Class ${fmt(b.cls.start)}–${fmt(b.cls.end)} · Home ~${fmt(b.cls.end+G.routine.commute)}</div></div>`;
+    tabs+=`<button class="tab-btn${b.cls?' class-day':b.day.kind==='off'?' weekend':''}${iso===today?' today':''}" data-day="${dk}"><span>${DAY_NAMES[i].slice(0,3)}</span><small>${shortDate(iso)} ${h.tab}</small></button>`;
+    panels+=`<section class="day-panel" id="panel-${dk}">
+      <div class="today-title"><div><h2>${DAY_NAMES[i]} ${h.tab}</h2><p>${shortDate(iso)} ${DAY_META[dk].year} · <span class="hijri-inline">${esc(DAY_META[dk].hijri)}</span></p></div><button class="mode-pill ${h.pill[0]}">${h.pill[1]}</button></div>
+      <div class="hero-task"${h.style?` style="${h.style}"`:''}><div class="hero-icon">${h.icon}</div><div><span>${esc(h.span)}</span><h3>${esc(h.h3)}</h3><p>${esc(h.p)}</p></div><div class="hero-count">${st?(+st.toFixed(2))+'h':'rest'}</div></div>
+      <div class="quick-grid"><button onclick="goTo('#waterCard')">💧<span>Water</span></button><button onclick="goTo('#spiritCard')">🙏<span>Prayers</span></button><button onclick="goTo('#winsCard')">🏆<span>Wins</span></button><button onclick="goTo('#reflectCard')">📝<span>Reflect</span></button></div>
+      <div class="now-next"><div><b>Morning ${morning?'📚':'😴'}</b><span>${esc(morning?morning.title:b.day.morning==='rest'?'Rest after Fajr':'Fajr + zekr')}</span></div><div><b>Evening 🌙</b><span>${esc(eve.map(r=>r.title.split(' — ')[0]).join(' + ')||'Rest')}</span></div></div>
+      <div class="progress-label">${DAY_NAMES[i].slice(0,3)} progress</div><div class="progress-bar-wrap"><div class="progress-bar" id="prog-${dk}" style="width:0%"></div></div>
+      ${b.cls?`<div class="class-strip"><div class="cs-icon">${esc(b.cls.icon||'🎓')}</div><div><div class="cs-text">${esc(b.cls.name)} — In person</div><div class="cs-note">${fmt(b.cls.start)}–${fmt(b.cls.end)} · ${dur(G.routine.commute)} commute each way.</div></div></div>`:''}
+      <div class="timeline">${b.rows.map(r=>`<label class="task-row ${r.type}"><input type="checkbox" class="task-check" data-day="${dk}"><div class="task-icon">${r.icon}</div><div class="task-time">${fmt(r.t)}</div><div class="task-dot"></div><div class="task-main"><div class="task-title">${esc(r.title)}</div><div class="task-note">${esc(r.note)}</div></div><div class="custom-cb"></div></label>`).join('')}</div>
+      <details class="add-task"><summary>＋ Add something to ${DAY_NAMES[i]}</summary>
+        <div class="at-grid"><input type="time" id="atT-${dk}" value="19:00" aria-label="Time"><select id="atY-${dk}" aria-label="Type"><option value="social">Social</option><option value="study">Study</option><option value="work">Work / errand</option><option value="spiritual">Spiritual</option></select></div>
+        <input id="atN-${dk}" class="at-title" placeholder="Title — add '— 1 hr' to count study time" aria-label="Title"><button class="summary-btn" onclick="addExtra('${dk}')">Add to this week only</button>
+        <div class="extra-list">${(state.extras||[]).map((x,j)=>x.day===dk?`<div class="extra-item"><span>${fmt(x.t)} · ${esc(x.title)}</span><button onclick="delExtra(${j})" aria-label="Remove">×</button></div>`:'').join('')}</div>
+      </details>
+    </section>`;
+  });
+  document.getElementById('dayTabs').innerHTML=tabs;
+  document.getElementById('dayPanels').innerHTML=panels;
+  document.getElementById('classAlert').innerHTML=alerts?`<h3>🎓 Class Nights This Week</h3>${alerts}`:'<h3>🎓 No classes this week</h3>';
+  document.getElementById('classAlert').hidden=false;
+  // labels
+  const L=weekLabel();for(const [id,t] of [['helloSub',`${L} · Focus Mode`],['weekBadge',`📅 ${weekRange()} · ${DAY_META.sun.hijri.replace(/ \d+ AH$/,'')} – ${DAY_META.sat.hijri}`],['weekTitle',`📊 ${L} at a Glance`],['sideTitle',`${L} 🎯`]]){const e=document.getElementById(id);if(e)e.textContent=t;}
+  const tw=weekOf(today);document.getElementById('weekNow').disabled=WEEK_START===tw;
+  document.getElementById('weekNow').textContent=WEEK_START===tw?'This week':'↩ This week';
+  renderNotifs();
+}
+
+/* ── extras ── */
+function addExtra(dk){const t=document.getElementById('atT-'+dk).value,n=document.getElementById('atN-'+dk).value.trim(),y=document.getElementById('atY-'+dk).value;if(!n)return;state.extras.push({day:dk,t:toMin(t||'19:00'),title:n,type:y});saveState();rebuild(dk);}
+function delExtra(j){state.extras.splice(j,1);saveState();rebuild(state.activeDay);}
+function rebuild(dk){renderWeek();setupTabs();setupChecks();updateStats();switchDay(dk||state.activeDay);const d=document.querySelector(`#panel-${dk} .add-task`);if(d)d.open=true;}
+
+/* ── weeks ── */
+function freshState(){return {activeDay:'sun',checks:{},missed:{},water:0,prayers:{},quranPages:0,zekrSets:0,workCheck:null,middayText:'',reflectText:'',carryText:'',wins:[],sadaqaDone:'',goodDeed:'',sleepHrs:'',extras:null,coinAwarded:{}};}
+function openWeek(ws,first){
+  if(!first)saveState();
+  WEEK_START=ws;loadState();renderWeek();setupTabs();setupChecks();setupWater();setupHijri();renderWins();updateWinCount();updateStats();
+  switchDay(getCurrentDay());renderDeadlines();renderCfi();renderTrends();updateBackupBanner();
+}
+function shiftWeek(n){openWeek(n===0?weekOf(cairoISO()):addDays(WEEK_START,7*n));goTop();}
+function getCurrentDay(){const i=daysBetween(WEEK_START,cairoISO());return i>=0&&i<7?DAY_KEYS[i]:'sun';}
+function setupHijri(){const t=cairoISO(),hd=document.getElementById('hijriDate');if(hd)hd.textContent=hijri(t).replace(/ \d+ AH$/,'');const hy=document.getElementById('hijriYear');if(hy)hy.textContent=(hijri(t).match(/\d+ AH$/)||[''])[0];}
+
+/* ── next prayer ── */
+function updateNextPrayer(){
+  const el=document.getElementById('nextPrayer');if(!el)return;const t=cairoISO(),now=cairoMinutes(),P=prayerTimes(t);
+  let n=['Fajr','Dhuhr','Asr','Maghrib','Isha'].find(k=>P[k]>now),at,mins;
+  if(n){at=P[n];mins=at-now;}else{n='Fajr';at=prayerTimes(addDays(t,1)).Fajr;mins=at+1440-now;}
+  el.textContent=`🕌 Next: ${n==='Dhuhr'&&isoD(t).getUTCDay()===5?'Jumu\'ah':n} at ${fmt(at)} · in ${mins>=60?Math.floor(mins/60)+' hr ':''}${mins%60} min`;
+}
+
+/* ── notifications & reminders from the routine ── */
+function remindersFor(iso){
+  const dk=DAY_KEYS[isoD(iso).getUTCDay()],R=G.routine,day=R.days[dk]||{},P=prayerTimes(iso),out=[];
+  if(day.morning!=='rest')out.push({t:Math.min(R.wake,P.Fajr-10),title:'Wake for Fajr ⏰',body:`Fajr is at ${fmt(P.Fajr)}.`});
+  if(day.kind!=='off')out.push({t:R.workEnd-10,title:`Leave at ${fmt(R.workEnd)} 🚪`,body:P.Maghrib<R.workEnd&&P.Maghrib>R.workEnd-30?'Pray Maghrib at the office first.':'Wrap up and leave on time.'});
+  if(day.kind==='class')out.push({t:R.workEnd,title:`${day.cls.name} tonight 🎓`,body:`Leave now — class at ${fmt(day.cls.start)}.`});
+  for(const d of G.deadlines)if(!d.done&&d.due===iso)out.push({t:480,title:`Due today: ${d.course} 📌`,body:d.title});
+  return out;
+}
+function renderNotifs(){
+  const items=[];const R=G.routine;
+  items.push(['⏰','Wake for Fajr',`Fajr is around ${PRAYERS_BY_DAY.sun[0].time} this week.`,PRAYERS_BY_DAY.sun[0].time]);
+  items.push(['🚪',`Leave work at ${fmt(R.workEnd)}`,`Maghrib is at ${PRAYERS_BY_DAY.sun[3].time} this week.`,fmt(R.workEnd)]);
+  const cl=DAY_KEYS.filter(k=>R.days[k]?.kind==='class');if(cl.length)items.push(['🎓','Classes',cl.map(k=>`${R.days[k].cls.name} ${k[0].toUpperCase()+k.slice(1)}`).join(' · '),fmt(R.days[cl[0]].cls.start)]);
+  const nd=nextDeadline();if(nd)items.push(['📌',`${nd.course} — ${nd.title}`,`Due ${shortDate(nd.due)}`,countdown(nd.due)]);
+  document.getElementById('notifList').innerHTML=items.map(i=>`<div class="notif-item"><div class="ni-icon">${i[0]}</div><div><div class="ni-title">${esc(i[1])}</div><div class="ni-body">${esc(i[2])}</div></div><div><div class="ni-time">${esc(i[3])}</div><div class="ni-dot"></div></div></div>`).join('');
+  const b=document.getElementById('notifBadge');if(b&&b.style.display!=='none')b.textContent=items.length;
+}
+function checkReminders(){
+  try{if(!('Notification'in window)||Notification.permission!=='granted')return;const iso=cairoISO(),now=cairoMinutes();
+    remindersFor(iso).forEach(r=>{const k='rem-'+iso+'-'+r.t+r.title;if(r.t===now&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');new Notification(r.title,{body:r.body,icon:'icon-192.png'});}});}catch(e){}
+}
+setInterval(checkReminders,30000);
+
+/* ── deadlines ── */
+const countdown=due=>{const n=daysBetween(cairoISO(),due);return n<0?`${-n} day${n===-1?'':'s'} overdue`:n===0?'today':n===1?'tomorrow':`in ${n} days`};
+const nextDeadline=()=>G.deadlines.filter(d=>!d.done).sort((a,b)=>a.due.localeCompare(b.due))[0];
+function renderDeadlines(){
+  const sel=document.getElementById('dlCourse');if(sel){const names=[...new Set(DAY_KEYS.map(k=>G.routine.days[k]).filter(d=>d?.kind==='class').map(d=>d.cls.name)),'CFI','Work','Other'];sel.innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');}
+  const list=[...G.deadlines].sort((a,b)=>(a.done-b.done)||a.due.localeCompare(b.due));
+  document.getElementById('deadlineList').innerHTML=list.length?list.map(d=>{const n=daysBetween(cairoISO(),d.due);return `<div class="dl-row${d.done?' done':''}${!d.done&&n<=3?' soon':''}"><button class="dl-check" onclick="toggleDeadline('${d.id}')" aria-label="Mark done">${d.done?'✓':''}</button><div><b>${esc(d.course)} — ${esc(d.title)}</b><small>${shortDate(d.due)} · ${d.done?'done ✓':countdown(d.due)}</small></div><button class="dl-del" onclick="delDeadline('${d.id}')" aria-label="Delete">×</button></div>`}).join(''):'<p class="muted">No deadlines yet. Add your first assignment or exam below.</p>';
+  const nd=nextDeadline(),bn=document.getElementById('dueBanner');
+  if(bn){bn.hidden=!nd;if(nd)bn.innerHTML=`📌 <b>${esc(nd.course)} — ${esc(nd.title)}</b> ${countdown(nd.due)}`;}
+}
+function addDeadline(){const c=document.getElementById('dlCourse').value,t=document.getElementById('dlTitle').value.trim(),d=document.getElementById('dlDate').value;const m=document.getElementById('dlMsg');if(!t||!d){m.textContent='Add a title and a due date.';return;}G.deadlines.push({id:Date.now().toString(36),course:c,title:t,due:d,done:false});saveGlobal();document.getElementById('dlTitle').value='';m.textContent=`Added. A 1-hour prep task appears on ${shortDate(addDays(d,-2))}.`;rebuild(state.activeDay);renderDeadlines();}
+function toggleDeadline(id){const d=G.deadlines.find(x=>x.id===id);if(d){d.done=!d.done;if(d.done){window.universeAddCoins?.(2);showPopup(`Done: ${d.course} — ${d.title}`,'study');}}saveGlobal();renderDeadlines();rebuild(state.activeDay);}
+function delDeadline(id){G.deadlines=G.deadlines.filter(x=>x.id!==id);saveGlobal();renderDeadlines();rebuild(state.activeDay);}
+
+/* ── CFI progress (updates when CFI study tasks are ticked) ── */
+function cfiApply(hrs,iso){const c=G.cfi;c.pct+=hrs/c.courseHrs*100;
+  const v=+((c.log[iso]||0)+hrs).toFixed(4);if(v>0)c.log[iso]=v;else delete c.log[iso];
+  if(c.pct>=100&&c.done<c.total){c.done++;c.pct-=100;c.prevCourse=c.course;c.justFinished=c.course;c.course='Next course';showPopup(`Course complete! ${c.done}/${c.total} 🎓`,'class-row');window.universeAddCoins?.(5);}
+  else if(c.pct<0&&c.done>0){c.done--;c.pct+=100;if(c.prevCourse){c.course=c.prevCourse;delete c.prevCourse;}delete c.justFinished;}
+  c.pct=Math.max(0,Math.min(100,+c.pct.toFixed(4)));saveGlobal();renderCfi();}
+function cfiPace(){const c=G.cfi,t=cairoISO();let s=0;for(const [d,h] of Object.entries(c.log))if(daysBetween(d,t)>=0&&daysBetween(d,t)<28)s+=h;const logged=s/4;
+  const planned=DAY_KEYS.flatMap(k=>G.routine.days[k]?.blocks||[]).filter(b=>b.type==='study'&&b.title.includes(G.routine.cert)).reduce((a,b)=>a+parseHrs(b.title),0);return {rate:logged>=1?logged:planned,planned,usingLog:logged>=1};}
+function renderCfi(){
+  const c=G.cfi,el=document.getElementById('cfiBody');if(!el)return;const {rate,planned,usingLog}=cfiPace();
+  const remaining=Math.max(0,(c.total-c.done)*c.courseHrs-c.pct/100*c.courseHrs),weeks=rate>0?remaining/rate:0,fin=addDays(cairoISO(),Math.ceil(weeks*7)),fd=isoD(fin);
+  let week=0;for(let i=0;i<7;i++)week+=c.log[addDays(WEEK_START,i)]||0;
+  el.innerHTML=`<div class="cfi-top"><b>${c.done}/${c.total}</b><span>core courses</span></div>
+   <div class="cfi-bar" role="img" aria-label="${Math.round((c.done+c.pct/100)/c.total*100)}% of the specialization"><i style="width:${(c.done+c.pct/100)/c.total*100}%"></i></div>
+   ${c.justFinished?`<p class="cfi-done">🎉 You finished <b>${esc(c.justFinished)}</b>. Name your next course below.</p>`:''}
+   <p class="cfi-line">Current: <b>${esc(c.course)}</b> · ${Math.round(c.pct)}%</p>
+   <div class="cfi-bar small"><i style="width:${c.pct}%"></i></div>
+   <p class="cfi-line">This week: <b>${week.toFixed(1)} hrs</b> logged · ${planned.toFixed(1)} hrs planned</p>
+   <p class="cfi-line">At ${rate.toFixed(1)} hrs/week${usingLog?' (your last 4 weeks)':' (your planned pace)'} → finish around <b>${MONTHS_LONG[fd.getUTCMonth()]} ${fd.getUTCFullYear()}</b></p>
+   <details class="cfi-edit"><summary>Edit progress</summary><div class="at-grid">
+    <label>Courses done<input type="number" id="cfiDone" min="0" value="${c.done}"></label><label>Total courses<input type="number" id="cfiTotal" min="1" value="${c.total}"></label>
+    <label>Current course %<input type="number" id="cfiPct" min="0" max="100" value="${Math.round(c.pct)}"></label><label>Hours per course<input type="number" id="cfiHrs" min="1" step="0.5" value="${c.courseHrs}"></label></div>
+    <input id="cfiCourse" class="at-title" value="${esc(c.course)}" aria-label="Current course name"><button class="summary-btn" onclick="saveCfi()">Save</button></details>
+   <p class="muted">Ticking a CFI study task adds its hours here automatically.</p>`;
+}
+function saveCfi(){const c=G.cfi,v=id=>Number(document.getElementById(id).value);c.done=Math.max(0,Math.floor(v('cfiDone')));c.total=Math.max(1,Math.floor(v('cfiTotal')));c.pct=Math.max(0,Math.min(100,v('cfiPct')));c.courseHrs=Math.max(1,v('cfiHrs'));c.course=document.getElementById('cfiCourse').value.trim()||c.course;delete c.justFinished;saveGlobal();renderCfi();window.universeSync?.();}
+window.cfiGet=()=>G.cfi;window.cfiSet=(done,pct)=>{G.cfi.done=done;G.cfi.pct=pct;saveGlobal();renderCfi();};
+
+/* ── task hook: coins + CFI ── */
+function onTaskToggle(cb,row,title,key){
+  const type=row?.classList.contains('study')?'study':row?.classList.contains('class-row')?'class':'';
+  if(type==='study'&&title.includes(G.routine.cert)){const h=parseHrs(title);if(h)cfiApply(cb.checked?h:-h,DAY_META[cb.dataset.day].iso);}
+  if(cb.checked&&!state.coinAwarded[key]&&(type==='study'||type==='class')){state.coinAwarded[key]=true;window.universeAddCoins?.(1);const a=document.getElementById('tpAuthor');if(a)a.textContent=(a.textContent?a.textContent+' · ':'')+'+1 joy coin for Sokr 🐾';}
+  const day=cb.dataset.day,all=[...document.querySelectorAll(`.task-check[data-day="${day}"]`)],left=all.filter(c=>!c.checked&&!state.missed[`${day}:${c.dataset.title}`]).length;
+  if(!left&&!state.coinAwarded['day:'+day]){state.coinAwarded['day:'+day]=true;window.universeAddCoins?.(3);setTimeout(()=>showPopup(`${DAY_META[day].label} complete! +3 joy coins 🐾`,'social'),900);}
+}
+
+/* ── weekly summaries + trends ── */
+function saveSummary(){
+  let done=0,total=0;document.querySelectorAll('.task-check').forEach(c=>{total++;if(c.checked)done++;});if(!total)return;
+  const d=Object.values(state.daily||{}),en={'Low — essentials only':1,'Steady':2,'High':3};
+  const energy=d.map(x=>en[x.focus?.[0]]).filter(Boolean),sleep=d.map(x=>parseFloat(x.sleepHrs)).filter(x=>x>0),water=d.map(x=>+x.water||0).filter(x=>x>0);
+  const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,c=countClasses();
+  G.summary[WEEK_START]={study:+calcStudyHours().toFixed(2),classes:c.done,classTotal:c.total,done,total,prayers:Object.values(state.prayers).filter(Boolean).length,energy:avg(energy),sleep:avg(sleep),water:avg(water),wins:(state.wins||[]).length};
+  saveGlobal();window.universeWrapped?.();
+}
+window.plannerWeekStats=ws=>G.summary?.[ws];
+function renderTrends(){
+  const el=document.getElementById('trendsBody');if(!el)return;const weeks=Object.keys(G.summary).sort().slice(-8);
+  if(!weeks.length){el.innerHTML='<p class="muted">Your trends appear after you start ticking tasks.</p>';return;}
+  const metrics=[['Study hours','study',null,'h'],['Tasks done','pct',100,'%'],['Avg sleep','sleep',9,'h'],['Avg energy','energy',3,'/3']];
+  el.innerHTML=metrics.map(([lab,k,max,u])=>{const vals=weeks.map(w=>{const s=G.summary[w];return k==='pct'?(s.total?s.done/s.total*100:0):s[k]});const top=max||Math.max(1,...vals.filter(v=>v!=null));
+    return `<div class="tr-metric"><div class="tr-head"><b>${lab}</b><span>${vals.at(-1)==null?'—':(k==='pct'?Math.round(vals.at(-1)):(+vals.at(-1)).toFixed(1))+u} this week</span></div><div class="tr-bars">${vals.map((v,i)=>`<div class="tr-col${weeks[i]===WEEK_START?' cur':''}" title="${shortDate(weeks[i])}: ${v==null?'no data':(k==='pct'?Math.round(v):(+v).toFixed(1))+u}"><i style="height:${v==null?0:Math.max(4,v/top*100)}%"></i><small>${shortDate(weeks[i]).split(' ')[0]}</small></div>`).join('')}</div></div>`}).join('')+
+  '<p class="muted">Log sleep and energy in the Day Reflection card to fill those charts.</p>';
+}
+
+/* ── backup ── */
+function backupData(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('hp_')||k==='hadeerUniverseV5'||k==='wk1dec26state')data[k]=localStorage.getItem(k);}return {app:'hadeer-universe',version:8,exported:new Date().toISOString(),data};}
+function markBackup(){G.lastBackup=cairoISO();saveGlobal();updateBackupBanner();}
+window.markBackup=markBackup;
+function exportAll(){saveState();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'}));a.download=`hadeer-universe-backup-${cairoISO()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);markBackup();document.getElementById('backupMsg').textContent='✅ Backup downloaded. Keep it in Google Drive or email it to yourself.';}
+function exportBackup(){exportAll();}
+function copyBackup(){saveState();navigator.clipboard?.writeText(JSON.stringify(backupData())).then(()=>{markBackup();document.getElementById('backupMsg').textContent='✅ Copied. Paste it into a note or an email to yourself.';}).catch(()=>{document.getElementById('backupMsg').textContent='Copy is blocked here — use Download instead.';});}
+let pendingRestore=null;
+async function importAll(inp){const m=document.getElementById('backupMsg');try{const v=JSON.parse(await inp.files[0].text());if(v.app!=='hadeer-universe'||typeof v.data!=='object')throw 0;pendingRestore=v;m.innerHTML=`Backup from ${esc(v.exported?.slice(0,10)||'unknown date')} found. <button class="dl-btn danger" onclick="confirmRestore()">Replace my data with it</button>`;}catch(e){m.textContent='That file is not a Hadeer Universe backup.';}inp.value='';}
+function confirmRestore(){if(!pendingRestore)return;
+  const mine=k=>k.startsWith('hp_')||k==='hadeerUniverseV5'||k==='wk1dec26state';
+  for(const k of Object.keys(localStorage))if(mine(k))localStorage.removeItem(k);
+  for(const [k,v] of Object.entries(pendingRestore.data))if(mine(k))localStorage.setItem(k,v);
+  appStarted=true;window.onbeforeunload=null;location.reload();}
+function updateBackupBanner(){
+  const last=G.lastBackup,days=last?daysBetween(last,cairoISO()):null,sat=isoD(cairoISO()).getUTCDay()===6,need=days==null||days>=7||(sat&&days>0);
+  const txt=days==null?'You have never downloaded a backup.':days===0?'Backed up today ✓':`Last backup ${days} day${days===1?'':'s'} ago.`;
+  const st=document.getElementById('backupStatus');if(st)st.textContent=txt+' Your data lives only in this browser.';
+  for(const id of ['backupBanner','uBackupNote']){const b=document.getElementById(id);if(b){b.hidden=!need;b.innerHTML=`💾 ${txt} <button class="dl-btn" onclick="exportAll()">Back up now</button>`;}}
+}
+window.updateBackupBanner=updateBackupBanner;
+
+/* ── routine editor ── */
+let rDay='sun';
+function renderRoutine(){
+  const R=G.routine,el=document.getElementById('routineBody');if(!el)return;const d=R.days[rDay];
+  const blockRow=(b,i)=>`<div class="rt-block"><input type="time" value="${toHHMM(b.t)}" data-rb="${i}" data-f="t" aria-label="Time"><input value="${esc(b.title)}" data-rb="${i}" data-f="title" aria-label="Title"><select data-rb="${i}" data-f="type" aria-label="Type">${['study','work','social','spiritual'].map(t=>`<option${b.type===t?' selected':''}>${t}</option>`).join('')}</select><button onclick="rtDel(${i})" aria-label="Delete">×</button></div>`;
+  el.innerHTML=`<div class="at-grid">
+    <label>Work starts<input type="time" id="rtWS" value="${toHHMM(R.workStart)}"></label><label>Work ends<input type="time" id="rtWE" value="${toHHMM(R.workEnd)}"></label>
+    <label>Commute (min)<input type="number" id="rtCm" min="0" value="${R.commute}"></label><label>Latest wake-up<input type="time" id="rtWk" value="${toHHMM(R.wake)}"></label>
+    <label>Bedtime<input type="time" id="rtSl" value="${toHHMM(R.sleep)}"></label><label>Hijri date adjust<select id="rtHj">${[-1,0,1].map(v=>`<option value="${v}"${(G.hijriAdjust||0)===v?' selected':''}>${v>0?'+':''}${v} day</option>`).join('')}</select></label></div>
+   <div class="rt-days">${DAY_KEYS.map((k,i)=>`<button class="${k===rDay?'on':''}" onclick="rtPick('${k}')">${DAY_NAMES[i].slice(0,3)}</button>`).join('')}</div>
+   <div class="at-grid"><label>Day type<select id="rtKind"><option value="work"${d.kind==='work'?' selected':''}>Workday</option><option value="class"${d.kind==='class'?' selected':''}>Work + class</option><option value="off"${d.kind==='off'?' selected':''}>Day off</option></select></label>
+    <label>Morning<select id="rtMorn"><option value="early"${d.morning==='early'?' selected':''}>Up for Fajr</option><option value="rest"${d.morning==='rest'?' selected':''}>Rest after Fajr</option></select></label></div>
+   ${d.kind==='class'?`<div class="at-grid"><label>Class name<input id="rtCN" value="${esc(d.cls?.name||'')}"></label><label>Icon<input id="rtCI" value="${esc(d.cls?.icon||'🎓')}" maxlength="4"></label><label>Starts<input type="time" id="rtCS" value="${toHHMM(d.cls?.start??1080)}"></label><label>Ends<input type="time" id="rtCE" value="${toHHMM(d.cls?.end??1260)}"></label></div>`:''}
+   <p class="muted">Blocks on ${DAY_NAMES[DAY_KEYS.indexOf(rDay)]} (prayers, commute, work and sleep are added for you):</p>
+   ${(d.blocks||[]).map(blockRow).join('')}
+   <button class="dl-btn" onclick="rtAdd()">＋ Add block</button>
+   <div class="rt-actions"><button class="summary-btn" onclick="rtSave()">Save routine</button><button class="dl-btn" onclick="rtReset()">Reset to default</button></div><p id="rtMsg" class="muted"></p>`;
+}
+function rtRead(){const R=G.routine,d=R.days[rDay],v=id=>document.getElementById(id)?.value;
+  R.workStart=toMin(v('rtWS'));R.workEnd=toMin(v('rtWE'));R.commute=Math.max(0,+v('rtCm')||0);R.wake=toMin(v('rtWk'));R.sleep=toMin(v('rtSl'));G.hijriAdjust=+v('rtHj')||0;
+  d.kind=v('rtKind');d.morning=v('rtMorn');if(d.kind==='class'){d.cls={name:(v('rtCN')||'Class').trim(),icon:v('rtCI')||'🎓',start:toMin(v('rtCS')||'18:00'),end:toMin(v('rtCE')||'21:00')};}
+  document.querySelectorAll('[data-rb]').forEach(e=>{const b=d.blocks[+e.dataset.rb];if(!b)return;b[e.dataset.f]=e.dataset.f==='t'?toMin(e.value):e.value;});}
+function rtPick(k){rtRead();rDay=k;renderRoutine();}
+function rtAdd(){rtRead();(G.routine.days[rDay].blocks??=[]).push({t:1170,title:'New block — 30 min',type:'study',note:''});renderRoutine();}
+function rtDel(i){rtRead();G.routine.days[rDay].blocks.splice(i,1);renderRoutine();}
+function rtSave(){rtRead();G.routine.days[rDay].blocks.sort((a,b)=>a.t-b.t);saveGlobal();rebuild(state.activeDay);renderRoutine();renderDeadlines();renderCfi();setupHijri();document.getElementById('rtMsg').textContent='✅ Saved. This week and every new week now use it.';}
+function rtReset(){G.routine=JSON.parse(JSON.stringify(DEFAULT_ROUTINE));saveGlobal();rebuild(state.activeDay);renderRoutine();document.getElementById('rtMsg').textContent='Routine reset to the default.';}
+
+</script>
+<script>
+/* ── CONSTANTS (week data comes from the planner engine) ── */
+const LUCK_QUOTES=[
+  'Lucky sign: you finished FMVA. Most people never finish what they start. You did. 🏆',
+  'Your fortune: one risk concept will connect to your credit work this week and make everything clearer. 🛡️',
+  'Lucky thought: your Fajr before the commute is worth more than you realise. 📖',
+  'Your luck this week: two class nights, a new certificate, full-time work — and you are still standing. 💪',
+  'Lucky fact: the CFI Risk is not new territory for you. You live risk every day at Halan. 🔗',
+  'Your fortune: Tuesday\'s meetup will give you more energy than it takes. 🤝',
+  'Lucky thought: a year from now you will look back at December 2026 and smile. 📅',
+  'Your fortune: the question you are afraid to ask in class is the one everyone else wanted to ask. 🙋‍♀️',
+  'Lucky sign: Jumada al-Akhirah is ending and Rajab is coming. Time to set intentions. 🌙',
+  'Your fortune: Wednesday\'s debrief will save you from exam panic later. 📝',
+  'Lucky thought: going home at 5 is a skill. You are getting better at it. 🚪',
+  'Your luck: you can be ambitious and still see a friend on a Tuesday. 🥐',
+  'Your fortune: a small win at work this week will be noticed by the right person. ⭐',
+  'Lucky thought: sleeping after Fajr on Tuesday is strategy, not laziness. 😴',
+  'Your fortune: the Saturday deep block will feel easier than you expect. 🛡️',
+  'Lucky sign: your body will thank you for every glass of water today. 💧',
+];
+const CRAZY_IDEAS=[
+  'Explain one risk concept to yourself out loud like you are presenting to the Board. 🏛️',
+  'Write a letter to yourself from December 2027 — what will she say about this week? ✨',
+  'Do your CFI Risk session in a different room tonight. Change the environment. ✨',
+  'On Wednesday, make yourself a proper cup of tea before the debrief and sit with it. ☕',
+  'Tell your friend on Tuesday one thing you genuinely appreciate about them. 🤝',
+  'Write down 5 things the CFI Risk could help you do in 3 years. 🛡️',
+  'Start your Saturday block 10 minutes earlier than planned. See what happens. ⏱️',
+  'Buy yourself something small and nice after surviving both class nights. You deserve it. 🎁',
+  'Compliment your professor before leaving class on Thursday. Genuinely. 🎓',
+  'Write a one-sentence mission statement for December. Keep it somewhere visible. 📌',
+  'Make a risk-terms flashcard deck and give every term a funny nickname. 🃏',
+  'Ask Claude to quiz you like a strict risk examiner for 5 minutes. 🎓',
+  'Pick one risk concept and connect it to a factoring or mortgage case at work. 🔗',
+  'Before opening Instagram, do one practice question. Then decide if you still want Instagram. 📵',
+  'Make a three-song victory playlist for the walk out of Thursday\'s class. 🎧',
+  'Pretend you are presenting this week\'s plan to a credit committee. What would they approve? 🏛️',
+  'Draw a tiny trophy next to every completed study task. No art skills allowed. 🏆',
+  'Make Wednesday\'s one-page debrief look like a board memo: issue, analysis, decision, next action. 📋',
+  'Invent a secret codename for the CFI Risk. Use it when you need courage. 🕵️‍♀️',
+  'Take a 10-minute walk after Friday lunch with no phone at all. 🚶‍♀️',
+  'Before sleep, write one secret sentence that only future Hadeer will understand. 🗝️',
+];
+const WIN_BANK={
+  study:[
+    {icon:'🛡️',text:'Completed a CFI Risk block 🌿'},
+    {icon:'📖',text:'Finished one CFI Risk chapter or video 🌿'},
+    {icon:'❓',text:'Did 10 practice questions 🌿'},
+    {icon:'🗒️',text:'Made a one-page summary 🌿'},
+    {icon:'🔁',text:'Revised a difficult concept until it clicked 🌿'},
+    {icon:'💡',text:'Had an aha moment on a risk concept 🌿'},
+    {icon:'🎯',text:'Set clear study goals for tomorrow 🌿'},
+    {icon:'🧠',text:'Applied a risk idea to a real work case 🌿'},
+    {icon:'📚',text:'Finished the class readings before class 🌿'},
+  ],
+  class:[
+    {icon:'🎓',text:'Attended class and took full notes 🌿'},
+    {icon:'🚪',text:'Left work at 5 and reached class on time 🌿'},
+    {icon:'🙋‍♀️',text:'Asked a question in class 🌿'},
+    {icon:'📝',text:'Wrote the class debrief within 48 hours 🌿'},
+    {icon:'🎒',text:'Packed food for the class night 🌿'},
+    {icon:'📅',text:'Put every course deadline in the calendar 🌿'},
+    {icon:'🤝',text:'Talked to a classmate about the assignment 🌿'},
+  ],
+  work:[
+    {icon:'💼',text:'Left work exactly at 5 PM — boundary kept 🌿'},
+    {icon:'📧',text:'Cleared inbox to zero before leaving 🌿'},
+    {icon:'✅',text:'Finished every planned task for the day 🌿'},
+    {icon:'🎯',text:'Set a clear priority list at the start of the day 🌿'},
+    {icon:'🔇',text:'Had a focused deep-work hour with no distractions 🌿'},
+    {icon:'🧘',text:'Stayed calm and composed under pressure 🌿'},
+    {icon:'📂',text:'Organised work files before leaving 🌿'},
+    {icon:'⭐',text:'Received positive feedback from a colleague 🌿'},
+  ],
+  spiritual:[
+    {icon:'🙏',text:'Prayed all 5 prayers on time today 🌿'},
+    {icon:'📖',text:'Read Quran — even just 5 verses 🌿'},
+    {icon:'📿',text:'Completed morning Zekr after Fajr 🌿'},
+    {icon:'🤲',text:'Made a heartfelt, specific duaa 🌿'},
+    {icon:'💚',text:'Gave sadaqa — even something small 🌿'},
+    {icon:'🌅',text:'Prayed Fajr on time without snoozing 🌿'},
+    {icon:'🌙',text:'Read Surah Al-Kahf on Friday 🌿'},
+    {icon:'❤️',text:'Did a good deed with no expectation 🌿'},
+    {icon:'🕌',text:'Attended Jumu\'ah prayer fully present 🌿'},
+    {icon:'💛',text:'Thanked Allah for 3 specific blessings today 🌿'},
+    {icon:'🌸',text:'Sent salawat on the Prophet ﷺ 10+ times 🌿'},
+  ],
+  social:[
+    {icon:'🤝',text:'Met my friend on Tuesday 🌿'},
+    {icon:'📞',text:'Called someone I love 🌿'},
+    {icon:'💬',text:'Had a real conversation, phone away 🌿'},
+    {icon:'👨‍👩‍👧',text:'Spent quality time with family 🌿'},
+    {icon:'💌',text:'Sent a kind message to someone 🌿'},
+    {icon:'🌿',text:'Enjoyed a guilt-free Friday evening 🌿'},
+  ],
+  health:[
+    {icon:'💧',text:'Drank 8 full glasses of water today 🌿'},
+    {icon:'😴',text:'Got 7 hours of sleep last night 🌿'},
+    {icon:'🥗',text:'Ate a proper, balanced meal today 🌿'},
+    {icon:'🧘',text:'Took 5 slow deep breaths when stressed 🌿'},
+    {icon:'🚶',text:'Took a 10-minute walk 🌿'},
+    {icon:'🛌',text:'Protected the 10 PM bedtime 🌿'},
+    {icon:'☀️',text:'Got sunlight within the first hour of waking 🌿'},
+    {icon:'😌',text:'Took a genuine mental break — fully offline 🌿'},
+  ]
+};
+const TASK_QUOTES=[
+  {q:'Allah does not waste the reward of those who do good.',a:'Quran 9:120',cat:'spiritual',icon:'🌙'},
+  {q:'With every hardship comes ease.',a:'Quran 94:5',cat:'spiritual',icon:'🌙'},
+  {q:'Verily, Allah is with the patient.',a:'Quran 2:153',cat:'spiritual',icon:'🙏'},
+  {q:'Whoever fears Allah, He will make a way out for him.',a:'Quran 65:2',cat:'spiritual',icon:'🤲'},
+  {q:'The best of people are those who benefit others.',a:'Prophet ﷺ',cat:'spiritual',icon:'💚'},
+  {q:'Actions are judged by intentions.',a:'Prophet ﷺ',cat:'spiritual',icon:'🌙'},
+  {q:'You left work at 5, crossed the city, and showed up for class. That is the whole thing.',a:'',cat:'class',icon:'🎓'},
+  {q:'Every lecture attended is proof you are serious about your life.',a:'',cat:'class',icon:'📘'},
+  {q:'Every class night is an investment in the version of you that exists in 5 years.',a:'',cat:'class',icon:'📊'},
+  {q:'You are not just a student — you are a working professional studying voluntarily. Respect that.',a:'',cat:'class',icon:'✨'},
+  {q:'You finished FMVA. You will finish this too.',a:'',cat:'study',icon:'🛡️'},
+  {q:'You do not need to feel ready. You just need to begin.',a:'',cat:'self',icon:'🌿'},
+  {q:'Discipline today creates ease tomorrow.',a:'',cat:'self',icon:'💪'},
+  {q:'The best version of you is built in small private moments.',a:'',cat:'self',icon:'✨'},
+  {q:'Your quiet discipline is building something extraordinary.',a:'',cat:'self',icon:'🔥'},
+  {q:'Future Hadeer is watching you right now with so much pride.',a:'',cat:'self',icon:'👑'},
+  {q:'Every small win is evidence that you are capable.',a:'',cat:'self',icon:'🏆'},
+  {q:'This is not the ceiling. This is the floor you are building from.',a:'',cat:'self',icon:'🏗️'},
+  {q:'You did not feel like it. You did it anyway. That is character.',a:'',cat:'self',icon:'💎'},
+  {q:'Leaving on time is not weakness. It is wisdom.',a:'',cat:'work',icon:'💼'},
+  {q:'You gave your professional best today. That is all that is ever asked.',a:'',cat:'work',icon:'⭐'},
+  {q:'A task completed is a promise kept to yourself.',a:'',cat:'work',icon:'✅'},
+  {q:'Every page you read is building something no one can take away.',a:'',cat:'study',icon:'📘'},
+  {q:'One session done. Your future self already feels it.',a:'',cat:'study',icon:'📚'},
+  {q:'Taking care of your body is an act of gratitude.',a:'',cat:'health',icon:'💧'},
+  {q:'Connecting with people you love is never wasted time.',a:'',cat:'social',icon:'🤝'},
+  {q:'Bismillah — you began. Alhamdulillah — you finished. That is the pattern.',a:'',cat:'spiritual',icon:'🌙'},
+  {q:'One more task. One more day you chose yourself, Hadeer.',a:'',cat:'self',icon:'🌟'},
+  {q:'Allah sees what no one else sees. Including this exact moment of effort.',a:'',cat:'spiritual',icon:'🤲'},
+  {q:'The commute you used wisely is time others let slip. Well done.',a:'',cat:'work',icon:'🚌'},
+];
+const BANNER_QUOTES=[
+  'FMVA: done. CFI Risk: begun. Two class nights: ready. You are building, Hadeer.',
+  'With every hardship comes ease. — Quran 94:5',
+  'Allah does not waste the reward of those who do good. — Quran 9:120',
+  'Finishing something is a skill. You just proved you have it.',
+  'Every class attended is an investment no one can take from you. بِسْمِ اللهِ.',
+  'One day at a time. One task at a time. One prayer at a time. You can carry this.',
+  'Leaving at 5 is not leaving early. It is leaving for your future.',
+];
+
+
+/* ── STATE ── */
+let appStarted=false;
+let state=freshState();
+
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const dailyFields=['water','workCheck','middayText','reflectText','carryText','quranPages','zekrSets','sadaqaDone','goodDeed','sleepHrs'];
+function migrateDaily(){if(!state.daily){state.daily={};state.daily[state.activeDay||'sun']=Object.fromEntries(dailyFields.map(k=>[k,state[k]]));}for(const map of [state.checks,state.missed])for(const k of Object.keys(map)){if(k.includes('Risk Certificate')||k.includes('GRCP')){map[k.replace(/Risk Certificate|GRCP/g,'CFI Risk')]=map[k];delete map[k];}}}
+function captureDaily(){state.daily=state.daily||{};state.daily[state.activeDay]={...Object.fromEntries(dailyFields.map(k=>[k,state[k]])),commute:[...document.querySelectorAll('.commute-btn:not([data-p])')].map(b=>b.classList.contains('sel')),focus:[...document.querySelectorAll('[data-personal]')].map(e=>e.type==='checkbox'?e.checked:e.value)};}
+function restoreDaily(){const d=state.daily?.[state.activeDay]||{};for(const k of dailyFields){state[k]=d[k]??(['water','quranPages','zekrSets'].includes(k)?0:'');const e=document.getElementById(k);if(e)e.value=state[k]||'';}for(const v of ['Yes','No'])document.getElementById('wc'+v)?.classList.toggle('sel',state.workCheck===v.toLowerCase());document.getElementById('workNote').textContent='';document.querySelectorAll('.commute-btn:not([data-p])').forEach((b,i)=>b.classList.toggle('sel',!!d.commute?.[i]));document.querySelectorAll('[data-personal]').forEach((e,i)=>{if(e.type==='checkbox')e.checked=!!d.focus?.[i];else e.value=d.focus?.[i]||'';});}
+function initApp(){
+  if(appStarted)return; appStarted=true;
+  loadGlobal();
+  openWeek(weekOf(cairoISO()),true);
+  renderRoutine();
+  setupClock();updateNextPrayer();setInterval(updateNextPrayer,20000);
+  window.universeSync?.();
+  document.getElementById('bannerQuote').textContent=BANNER_QUOTES[Math.floor(Math.random()*BANNER_QUOTES.length)];
+}
+
+function setupClock(){
+  const tick=()=>{
+    const now=new Date();
+    const c=document.getElementById('clockNow');
+    if(c)c.textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Africa/Cairo'});
+    const d=new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'}));
+    const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const gd=document.getElementById('gregDate');if(gd)gd.textContent=d.getDate()+' '+mn[d.getMonth()]+' '+d.getFullYear();
+    const gdy=document.getElementById('gregDay');if(gdy)gdy.textContent=dn[d.getDay()];
+  };
+  tick();setInterval(tick,1000);
+}
+
+function setupTabs(){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchDay(b.dataset.day)));
+}
+function switchDay(day){
+  state.activeDay=day;
+  restoreDaily();
+  setupWater();
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+  const tb=document.querySelector(`.tab-btn[data-day="${day}"]`);
+  const pn=document.getElementById(`panel-${day}`);
+  if(tb)tb.classList.add('active');
+  if(pn)pn.classList.add('active');
+  const mq=document.getElementById('middayQuote');
+  if(mq)mq.textContent=MIDDAY[day]||MIDDAY.sun;
+  updateProgress(day);
+  updateDayScores(day);
+  setupPrayers();
+  saveState();
+}
+
+function setupChecks(){
+  document.querySelectorAll('.task-check').forEach((cb,i)=>{
+    const day=cb.dataset.day;
+    const title=(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||`Task ${i}`).trim();
+    cb.dataset.title=title;
+    const key=`${day}:${title}`;
+    cb.checked=!!state.checks[key];
+    const row=cb.closest('.task-row');
+    // Restore missed state
+    if(state.missed[key])row?.classList.add('missed-state');
+    // Add miss button
+    const missBtn=document.createElement('button');
+    missBtn.className='miss-btn';
+    missBtn.type='button';
+    missBtn.title='Mark as missed';
+    missBtn.textContent=state.missed[key]?'↩':'✕';
+    const tip=document.createElement('span');
+    tip.className='miss-tooltip';
+    tip.textContent=state.missed[key]?'Undo missed':'Mark as missed';
+    missBtn.appendChild(tip);
+    missBtn.addEventListener('click',(e)=>{
+      e.preventDefault();e.stopPropagation();
+      if(cb.checked){cb.checked=false;state.checks[key]=false;onTaskToggle(cb,row,title,key);}
+      state.missed[key]=!state.missed[key];
+      row?.classList.toggle('missed-state',state.missed[key]);
+      missBtn.textContent=state.missed[key]?'↩':'✕';
+      tip.textContent=state.missed[key]?'Undo missed':'Mark as missed';
+      missBtn.appendChild(tip);
+      saveState();updateProgress(day);updateStats();updateDayScores(day);
+    });
+    row?.style.setProperty('position','relative');
+    row?.appendChild(missBtn);
+    cb.onchange=()=>{
+      if(state.missed[key]){
+        state.missed[key]=false;
+        row?.classList.remove('missed-state');
+        missBtn.textContent='✕';tip.textContent='Mark as missed';missBtn.appendChild(tip);
+      }
+      state.checks[key]=cb.checked;
+      saveState();updateProgress(day);updateStats();updateDayScores(day);
+      if(cb.checked){showPopup(title,row?.className||'');}
+      onTaskToggle(cb,row,title,key);
+    };
+  });
+}
+function updateProgress(day){
+  const all=document.querySelectorAll(`.task-check[data-day="${day}"]`);
+  if(!all.length)return;
+  const done=Array.from(all).filter(cb=>cb.checked).length;
+  const missedCount=Array.from(all).filter(cb=>{
+    const k=`${cb.dataset.day}:${(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||'').trim()}`;
+    return state.missed[k];
+  }).length;
+  const active=all.length-missedCount;
+  const pct=active>0?Math.round(done/active*100):100;
+  const b=document.getElementById(`prog-${day}`);
+  if(b)b.style.width=pct+'%';
+}
+
+function setupWater(){
+  const c=document.getElementById('waterDrops');if(!c)return;
+  c.innerHTML='';
+  for(let i=0;i<12;i++){
+    const d=document.createElement('span');
+    d.className='water-drop'+(i<state.water?' filled':'');
+    d.textContent='💧';
+    d.addEventListener('click',()=>{state.water=(state.water===i+1?i:i+1);setupWater();saveState();});
+    c.appendChild(d);
+  }
+  const l=document.getElementById('waterLabel');
+  if(l)l.textContent=`${state.water} of 8 glasses · ${state.water>=8?'🎉 Goal reached!':'Keep going!'}`;
+}
+
+function setupPrayers(){
+  const g=document.getElementById('prayerList');if(!g)return;
+  g.innerHTML='';
+  (PRAYERS_BY_DAY[state.activeDay]||PRAYERS_BY_DAY.sun).forEach(p=>{
+    const key=state.activeDay+'-'+p.name;
+    const done=!!state.prayers[key];
+    const row=document.createElement('div');row.className='prayer-row';
+    row.innerHTML=`<span class="pr-name">${p.name}</span><span class="pr-time">${p.time}</span><button class="pr-check${done?' done':''}" onclick="togPrayer('${key}',this)">${done?'✓':''}</button>`;
+    g.appendChild(row);
+  });
+  const ps=document.getElementById('prayerScore');
+  if(ps)ps.textContent=Object.values(state.prayers).filter(Boolean).length;
+}
+function togPrayer(name,btn){
+  state.prayers[name]=!state.prayers[name];
+  btn.classList.toggle('done',state.prayers[name]);
+  btn.textContent=state.prayers[name]?'✓':'';
+  const ps=document.getElementById('prayerScore');
+  if(ps)ps.textContent=Object.values(state.prayers).filter(Boolean).length;
+  saveState();
+}
+
+function setWorkCheck(v){
+  state.workCheck=v;
+  document.getElementById('wcYes').classList.toggle('sel',v==='yes');
+  document.getElementById('wcNo').classList.toggle('sel',v==='no');
+  const n=document.getElementById('workNote');if(n)n.textContent=v==='no'?'Hadeer — on Monday and Thursday class starts at 6 and the commute is an hour. On other days your study block depends on leaving on time. Protect that hour. ❤️':'';
+  saveState();
+}
+function togCommute(btn){btn.classList.toggle('sel');saveState();}
+
+function saveReflect(){
+  const get=id=>{const e=document.getElementById(id);return e?e.value:''};
+  state.middayText=get('middayText');state.reflectText=get('reflectText');state.carryText=get('carryText');
+  state.quranPages=parseInt(get('quranPages'))||0;state.zekrSets=parseInt(get('zekrSets'))||0;
+  state.sadaqaDone=get('sadaqaDone');state.goodDeed=get('goodDeed');state.patternText=get('patternText');state.sleepHrs=get('sleepHrs');
+  saveState();
+}
+
+function parseHrs(t){
+  t=t.toLowerCase();
+  let h=0;const hm=t.match(/(\d+(?:\.\d+)?)\s*hrs?\b/);const mm=t.match(/(\d+)\s*min\b/);
+  if(hm)h+=parseFloat(hm[1]);if(mm)h+=parseInt(mm[1])/60;return h;
+}
+function calcStudyHours(){
+  let s=0;document.querySelectorAll('.task-row.study .task-check').forEach(cb=>{if(cb.checked)s+=parseHrs(cb.dataset.title||'');});
+  return s;
+}
+function countClasses(){
+  const all=document.querySelectorAll('.task-row.class-row .task-check');
+  return {done:Array.from(all).filter(cb=>cb.checked).length,total:all.length};
+}
+function updateStats(){
+  let total=0;Object.values(state.checks).forEach(v=>{if(v)total++;});
+  const totalMissed=Object.values(state.missed).filter(Boolean).length;
+  const td=document.getElementById('totalDone');if(td)td.textContent=total+(totalMissed?` · ${totalMissed}✕`:'');
+  const sh=document.getElementById('studyHrs');if(sh)sh.textContent=calcStudyHours().toFixed(1)+'h';
+  const c=countClasses();const cc=document.getElementById('classCount');if(cc)cc.textContent=c.done+'/'+c.total;
+}
+function updateDayScores(day){
+  const all=document.querySelectorAll(`.task-check[data-day="${day}"]`);
+  const done=Array.from(all).filter(cb=>cb.checked).length;
+  const missed=Array.from(all).filter(cb=>{
+    const k=`${cb.dataset.day}:${(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||'').trim()}`;
+    return state.missed[k];
+  }).length;
+  const ds=document.getElementById('doneScore');if(ds)ds.textContent=done+(missed?` · ${missed}✕`:'');
+  const fs=document.getElementById('fmvaScore');if(fs)fs.textContent=calcStudyHours().toFixed(1)+'h';
+  const c=countClasses();const cs=document.getElementById('classScore');if(cs)cs.textContent=c.done+'/'+c.total;
+}
+
+/* ── WINS ── */
+let winCat='all',lastSug=null;
+const CAT_LABELS={study:'📊 MBA Study',class:'🎓 Class',work:'💼 Work',spiritual:'🌙 Spiritual',social:'🤝 Social',health:'💧 Health'};
+function selCat(btn,cat){
+  document.querySelectorAll('.win-cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');winCat=cat;genWin();
+}
+function getPool(){
+  if(winCat==='all')return Object.entries(WIN_BANK).flatMap(([cat,items])=>items.map(i=>({...i,cat})));
+  return(WIN_BANK[winCat]||[]).map(i=>({...i,cat:winCat}));
+}
+function genWin(){
+  const pool=getPool();if(!pool.length)return;
+  let p=pool[Math.floor(Math.random()*pool.length)],t=0;
+  while(lastSug&&p.text===lastSug.text&&pool.length>1&&t++<5)p=pool[Math.floor(Math.random()*pool.length)];
+  lastSug=p;
+  document.getElementById('wsgIcon').textContent=p.icon;
+  document.getElementById('wsgText').textContent=p.text;
+  document.getElementById('wsgCat').textContent=CAT_LABELS[p.cat]||'';
+  const lb=document.getElementById('logBtn');lb.disabled=false;
+}
+function logSug(){
+  if(!lastSug)return;
+  pushWin(lastSug.icon,lastSug.text);
+  document.getElementById('wsgText').textContent='Win logged! 🎉 Generate another?';
+  document.getElementById('wsgIcon').textContent='🎉';
+  document.getElementById('wsgCat').textContent='';
+  document.getElementById('logBtn').disabled=true;
+  lastSug=null;confetti();genWin();
+}
+function addWin(){
+  const inp=document.getElementById('winInput'),text=(inp.value||'').trim();if(!text)return;
+  pushWin('⭐',text);inp.value='';confetti();
+}
+function pushWin(icon,text){
+  const d={sun:'Sun',mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat'};
+  state.wins.unshift({icon,text,day:d[state.activeDay]||'Today'});
+  renderWins();updateWinCount();saveState();
+}
+function renderWins(){
+  const l=document.getElementById('winList');if(!l)return;
+  if(!state.wins.length){l.innerHTML='<div style="text-align:center;padding:14px;color:#92400e;font-size:13px;opacity:.6">No wins yet — generate your first! 🎯</div>';return;}
+  l.innerHTML=state.wins.map((w,i)=>`<div class="win-item"><div class="wi-icon">${escapeHTML(w.icon)}</div><div class="wi-text">${escapeHTML(w.text)}</div><div class="wi-day">${escapeHTML(w.day)}</div><button class="wi-del" onclick="delWin(${i})">×</button></div>`).join('');
+}
+function delWin(i){state.wins.splice(i,1);renderWins();updateWinCount();saveState();}
+function updateWinCount(){
+  const n=state.wins.length;
+  const wc=document.getElementById('winCount');if(wc)wc.textContent=n+(n===1?' win':' wins');
+  const wl=document.getElementById('winListLabel');if(wl)wl.textContent=`This Week's Wins (${n})`;
+}
+function confetti(){
+  const z=document.getElementById('confettiZone');if(!z)return;
+  const cols=['#3730a3','#6d28d9','#d97706','#059669','#fbbf24','#a5b4fc'];
+  for(let i=0;i<10;i++)setTimeout(()=>{const d=document.createElement('div');d.className='confetti-dot';d.style.cssText=`left:${10+Math.random()*80}%;background:${cols[~~(Math.random()*cols.length)]};top:0;animation-delay:${Math.random()*.3}s`;z.appendChild(d);setTimeout(()=>d.remove(),1200);},i*50);
+}
+
+
+const FUTURE_SELF_MESSAGES=[
+  {tag:'Encouragement',text:'Future Hadeer here: you are not behind. You are building a life with work, an MBA, a new certificate, faith, friends and ambition. The pace feels heavy because the goal is big.'},
+  {tag:'Small secret',text:'Small secret: finishing FMVA changed something. You now have proof that you finish things. Bring that proof into the CFI Risk.'},
+  {tag:'Advice',text:'Let the CFI Risk speak the language of your day job. Every chapter should answer: how would this change a credit decision at Halan?'},
+  {tag:'Advice',text:'Every Sunday, choose one work priority, one MBA priority, one personal priority. Three anchors. No chaos.'},
+  {tag:'Encouragement',text:'Your future self knows this: you were never lazy. You were overloaded, and you still kept showing up.'},
+  {tag:'Small secret',text:'Small secret: the best decisions you make this month will look boring — sleep, notes, class debrief, prayer, repeat.'},
+  {tag:'Advice',text:'Class nights end at 10 PM. Do not try to study after them. Sleeping after Fajr the next morning is part of the plan.'},
+  {tag:'Encouragement',text:'You are becoming the woman younger you needed to see: serious, educated, brave, and still deeply grateful.'},
+  {tag:'Small secret',text:'Small secret: not every battle needs a response. Some battles are won by staying elegant, documented, and impossible to ignore.'},
+  {tag:'Advice',text:'When you feel scattered, write a one-page summary. One page is your magic weapon: class, case, policy, meeting, feeling — everything becomes clearer.'},
+  {tag:'Encouragement',text:'You are allowed to be ambitious and human on the same day. Seeing a friend on Tuesday does not make you less disciplined.'},
+  {tag:'Encouragement',text:'Future Hadeer says: keep going. The CRO version of you is not far away. She is being trained in weeks like this.'}
+];
+
+/* ── LUCK / CRAZY ── */
+let lastLI=-1,lastCI=-1,lastFI=-1;
+function rnd(arr,last){let i=~~(Math.random()*arr.length),t=0;while(i===last&&arr.length>1&&t++<5)i=~~(Math.random()*arr.length);return i;}
+function genLuck(){const i=rnd(LUCK_QUOTES,lastLI);lastLI=i;const e=document.getElementById('luckOut');if(e){e.textContent=LUCK_QUOTES[i];e.classList.add('show');}}
+function genCrazy(){const i=rnd(CRAZY_IDEAS,lastCI);lastCI=i;const e=document.getElementById('crazyOut');if(e){e.textContent=CRAZY_IDEAS[i];e.classList.add('show');}}
+function genFutureSelf(){const i=rnd(FUTURE_SELF_MESSAGES,lastFI);lastFI=i;const e=document.getElementById('futureSelfOut');if(e){const m=FUTURE_SELF_MESSAGES[i];e.innerHTML=`<span class="future-tag">${m.tag}</span><br>${m.text}`;e.classList.add('show');}}
+function copyFun(id){const e=document.getElementById(id);if(e&&(e.innerText||e.textContent))navigator.clipboard?.writeText(e.innerText||e.textContent).catch(()=>{});}
+
+/* ── TASK POPUP ── */
+let tpTimer=null,lastPI=-1;
+function getQ(cls){
+  let pool=TASK_QUOTES;
+  if(cls.includes('class-row'))pool=TASK_QUOTES.filter(q=>q.cat==='class'||q.cat==='self');
+  else if(cls.includes('spiritual'))pool=TASK_QUOTES.filter(q=>q.cat==='spiritual');
+  else if(cls.includes('study'))pool=TASK_QUOTES.filter(q=>q.cat==='study'||q.cat==='self');
+  else if(cls.includes('work'))pool=TASK_QUOTES.filter(q=>q.cat==='work'||q.cat==='self');
+  else if(cls.includes('social'))pool=TASK_QUOTES.filter(q=>q.cat==='social'||q.cat==='self');
+  if(!pool.length)pool=TASK_QUOTES;
+  let i=~~(Math.random()*pool.length),t=0;while(i===lastPI&&pool.length>1&&t++<6)i=~~(Math.random()*pool.length);
+  lastPI=i;return pool[i];
+}
+function showPopup(title,cls){
+  const p=document.getElementById('taskPopup');if(!p)return;
+  if(tpTimer){clearTimeout(tpTimer);tpTimer=null;}
+  p.className='';
+  const q=getQ(cls);
+  document.getElementById('tpTask').textContent='✓ '+(title||'Task done');
+  document.getElementById('tpQuote').textContent=q.q;
+  document.getElementById('tpAuthor').textContent=q.a||'';
+  document.getElementById('tpIcon').textContent=q.icon||'✅';
+  // remove old bar
+  const ob=p.querySelector('.tp-bar');if(ob)ob.remove();
+  const nb=document.createElement('div');nb.className='tp-bar';p.appendChild(nb);
+  let cat='cat-'+q.cat;
+  if(cls.includes('class-row'))cat='cat-class';
+  p.classList.add('show',cat);
+  tpTimer=setTimeout(()=>closePopup(),4200);
+}
+function closePopup(){
+  const p=document.getElementById('taskPopup');if(!p)return;
+  p.classList.remove('show');p.classList.add('hide');
+  setTimeout(()=>{p.classList.remove('hide');p.className='';},400);
+  if(tpTimer){clearTimeout(tpTimer);tpTimer=null;}
+}
+
+/* ── SUMMARY ── */
+function showSummary(){
+  const day=state.activeDay;
+  const all=document.querySelectorAll(`.task-check[data-day="${day}"]`);
+  const getMissedKey=cb=>`${cb.dataset.day}:${(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||'').trim()}`;
+  const done=Array.from(all).filter(cb=>cb.checked);
+  const missed=Array.from(all).filter(cb=>!cb.checked&&state.missed[getMissedKey(cb)]);
+  const todo=Array.from(all).filter(cb=>!cb.checked&&!state.missed[getMissedKey(cb)]);
+  const taskEl=t=>`<div class="sum-task"><span${t.checked?' class="st-done"':''} >${t.checked?'✓':'○'}</span> ${t.closest('.task-row').querySelector('.task-title').textContent}</div>`;
+  const missedEl=t=>`<div class="sum-task"><span style="color:#ef4444">✕</span> ${t.closest('.task-row').querySelector('.task-title').textContent}</div>`;
+  document.getElementById('summaryContent').innerHTML=
+    `<div class="sum-section"><h3>✅ Completed (${done.length})</h3>${done.map(taskEl).join('')}${!done.length?'<div class="sum-task" style="color:#9ca3af">Nothing checked yet</div>':''}</div>`+
+    (missed.length?`<div class="sum-section"><h3 style="color:#ef4444">✕ Missed (${missed.length})</h3>${missed.map(missedEl).join('')}</div>`:'')+
+    `<div class="sum-section"><h3>⭕ Remaining (${todo.length})</h3>${todo.map(taskEl).join('')}</div>`+
+    `<div class="sum-section"><h3>💭 Reflection</h3><p style="font-size:13px;color:#4b5563;line-height:1.55">${escapeHTML(state.reflectText||'Nothing written yet.')}</p></div>`+
+    `<p style="font-size:12px;color:var(--indigo);font-weight:800;margin-top:11px;text-align:center">Two class nights. A new certificate. Full-time work. A friend. You are carrying it all, Hadeer. Allah sees every effort. 🌙</p>`;
+  document.getElementById('summaryOverlay').classList.add('show');
+}
+
+/* ── OVERLAYS ── */
+function openMenu(){document.getElementById('sideMenu').classList.add('show');document.getElementById('sideOverlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('show');document.getElementById('sideOverlay').classList.remove('show');}
+function openNotif(){document.getElementById('notifPanel').classList.add('show');document.getElementById('notifOverlay').classList.add('show');const b=document.getElementById('notifBadge');b.textContent='0';b.style.display='none';try{localStorage.setItem('wk1dec26notifSeen','1')}catch(e){}}
+function closeNotif(){document.getElementById('notifPanel').classList.remove('show');document.getElementById('notifOverlay').classList.remove('show');}
+function reqNotif(){
+  const s=document.getElementById('notifStatus');
+  if(!('Notification'in window)){if(s)s.textContent='Not supported here.';return;}
+  Notification.requestPermission().then(r=>{if(s)s.textContent=r==='granted'?'✅ Enabled!':'⚠️ Denied — check browser settings.';});
+}
+function goTop(){window.scrollTo({top:0,behavior:'smooth'});}
+function goTo(sel){const e=document.querySelector(sel);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* ── PERSIST ── */
+function saveState(){if(!document.querySelector('.task-check'))return;captureDaily();try{localStorage.setItem('hp_week_'+WEEK_START,JSON.stringify(state));}catch(e){}saveSummary();}
+function loadState(){
+  state=freshState();
+  try{let s=localStorage.getItem('hp_week_'+WEEK_START);if(WEEK_START==='2026-11-29'&&!G.migratedW1){const old=localStorage.getItem('wk1dec26state');if(old)s=old;G.migratedW1=true;saveGlobal();}if(s)Object.assign(state,JSON.parse(s));}catch(e){}
+  state.missed??={};state.checks??={};state.prayers??={};state.wins??=[];state.coinAwarded??={};
+  if(!Array.isArray(state.extras))state.extras=WEEK_START==='2026-11-29'?[{day:'tue',t:1020,title:'Meet Friend — إن شاء الله',type:'social',note:'Real connection, phone away.'}]:[];
+  migrateDaily();
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v||'';};
+  set('middayText',state.middayText);set('reflectText',state.reflectText);set('carryText',state.carryText);
+  set('quranPages',state.quranPages||'');set('zekrSets',state.zekrSets||'');
+  set('sadaqaDone',state.sadaqaDone);set('goodDeed',state.goodDeed);set('patternText',state.patternText);
+  document.querySelectorAll('#patternGrid [data-p]').forEach(b=>b.classList.toggle('sel',!!(state.patterns||{})[b.dataset.p]));
+  const em=document.getElementById('futureEmailTo');if(em&&state.emailTo)em.value=state.emailTo;
+  document.querySelectorAll('.commute-btn:not([data-p])').forEach(b=>b.classList.remove('sel'));
+  if(state.workCheck){document.getElementById('wcYes').classList.toggle('sel',state.workCheck==='yes');document.getElementById('wcNo').classList.toggle('sel',state.workCheck==='no');}
+}
+
+/* ── BOOT ── */
+window.addEventListener('DOMContentLoaded',()=>{
+  const ov=document.getElementById('openingOverlay');
+  try{if(localStorage.getItem('wk1dec26opened')==='1')ov?.classList.add('hide');if(localStorage.getItem('wk1dec26notifSeen')==='1'){const b=document.getElementById('notifBadge');if(b)b.style.display='none';}}catch(e){}
+  initApp();
+});
+
+/* ── PATTERNS ── */
+function togPattern(btn){state.patterns=state.patterns||{};const p=btn.dataset.p;state.patterns[p]=!state.patterns[p];btn.classList.toggle('sel',state.patterns[p]);saveState();}
+
+/* ── EMAIL TO SELF ── */
+function emailStatus(t){const s=document.getElementById('emailSelfStatus');if(s)s.textContent=t;}
+function sendMail(subject,body){
+  const to=(document.getElementById('futureEmailTo')?.value||'').trim();
+  if(!to||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){emailStatus('⚠️ Add your personal email first.');return;}
+  state.emailTo=to;saveState();
+  const extra=(document.getElementById('futureEmailExtra')?.value||'').trim();
+  if(extra)body+='\n\nNote to Future Hadeer:\n'+extra;
+  window.location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  emailStatus('Email draft requested. Check your mail app and press Send.');
+}
+function dayLines(day){
+  const out={done:[],missed:[],todo:[]};
+  document.querySelectorAll(`.task-check[data-day="${day}"]`).forEach(cb=>{
+    const t=cb.dataset.title;const k=day+':'+t;
+    if(cb.checked)out.done.push(t);else if(state.missed[k])out.missed.push(t);else out.todo.push(t);
+  });
+  return out;
+}
+function emailTodaySummary(){
+  const d=state.activeDay,m=DAY_META[d],x=dayLines(d);
+  let b=`${m.label} ${m.date} ${m.year} · ${m.hijri}\n\n✅ Done (${x.done.length}):\n- ${x.done.join('\n- ')||'—'}\n\n✕ Missed (${x.missed.length}):\n- ${x.missed.join('\n- ')||'—'}\n\n⭕ Remaining (${x.todo.length})`;
+  b+=`\n\n💧 Water: ${state.water}/8\n🙏 Prayers logged: ${Object.keys(state.prayers).filter(k=>k.startsWith(d+"-")&&state.prayers[k]).length}\n📚 Study hours this week: ${calcStudyHours().toFixed(1)}h`;
+  if(state.reflectText)b+=`\n\n📝 Reflection:\n${state.reflectText}`;
+  if(state.carryText)b+=`\n\n➡️ Carry over:\n${state.carryText}`;
+  sendMail(`${weekLabel()} · ${m.label} summary`,b);
+}
+function emailWeeklyReflection(){
+  let total=0,done=0;DAY_KEYS.forEach(d=>{const x=dayLines(d);done+=x.done.length;total+=x.done.length+x.missed.length+x.todo.length;});
+  const c=countClasses();const pats=Object.keys(state.patterns||{}).filter(p=>state.patterns[p]);
+  let b=`${weekLabel()} (${weekRange()})\n\nTasks done: ${done}/${total}\nClasses attended: ${c.done}/${c.total}\nStudy hours: ${calcStudyHours().toFixed(1)}h\nWins logged: ${state.wins.length}`;
+  if(pats.length)b+=`\n\nPatterns noticed: ${pats.join(', ')}`;
+  if(state.patternText)b+=`\nWhat drained me: ${state.patternText}`;
+  for(const d of DAY_KEYS){const r=state.daily?.[d];if(r?.reflectText||r?.carryText)b+=`\n\n${DAY_META[d].label}: ${r.reflectText||''}\nCarry over: ${r.carryText||''}`;}
+  sendMail(`${weekLabel()} · weekly reflection`,b);
+}
+function emailFutureSelfMsg(){
+  let t=(document.getElementById('futureSelfOut')?.innerText||'').trim();
+  if(!t){const m=FUTURE_SELF_MESSAGES[~~(Math.random()*FUTURE_SELF_MESSAGES.length)];t=m.tag+': '+m.text;}
+  sendMail('A message from Future Hadeer 🔮',t);
+}
+function emailEvidenceWall(){
+  const w=state.wins.map(x=>`${x.icon||'🏆'} ${x.text||x}`).join('\n');
+  sendMail(`Evidence Wall · ${weekLabel()} 🏆`,w?`Proof I am doing it:\n\n${w}`:'No wins logged yet — go log one! 🏆');
+}
+
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+<!-- Prayer times are calculated in the planner engine: Cairo, Egyptian General Authority of Survey method (Fajr 19.5°, Isha 17.5°), DST-aware. -->
+<script>(()=>{'use strict';
+const $=id=>document.getElementById(id), key='hadeerUniverseV5';let s={mode:'CEO',coins:0,pet:[],items:[],entries:[],badges:[],weeks:{},capsule:'',cfi:1,basel:33,mba:0};try{Object.assign(s,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{ $('uStatus').textContent='Storage unavailable — export your data.'}};const date=()=>new Date().toLocaleDateString('en-CA');const pick=a=>a[Math.floor(Math.random()*a.length)];const modes={'CEO':['#192b49','#d8b16a'],'Philosopher':['#533d30','#e4c7a0'],'Soft Life':['#70546c','#f3c9d5'],'Egyptian Chaos':['#923d26','#ffcf65'],'Aswan':['#246b70','#f2d19b'],'Future Me 2030':['#362d68','#b8a8ff']};const voices=[['CEO','Is this strategic, or are you doing someone else’s job?'],['Philosopher','What would you choose if nobody were watching?'],['Egyptian Auntie','يا بنتي هو انتي هتصلحي الكون كله النهارده؟'],['Sokr · Chief Happiness Officer','Overtime declined. Mandatory cuddles recommended.']];const memes=['هو أنا كنت ناقصة؟','السيستم النفسي واقع','الـ Risk Appetite خلص النهارده','تم تحويل المشكلة للإدارة المختصة: مش أنا','برجاء إعادة المحاولة بعد القهوة','الموضوع محتاج لجنة واللجنة نايمة','مش كل حاجة محتاجة Credit Memo','أنا عايزة أعيش في سلام'];const prefixes=['تحديث عاجل','بيان رسمي','محضر اجتماع','قرار اللجنة','من مكتب سكر','إشعار إداري','تقرير المخاطر','خبر عاجل','مذكرة داخلية','تنبيه'];const endings=['😂','☕',' — مع خالص التحفظات',' — بدون استثناءات',' — بعد القهوة',' — سكر موافقة',' — برجاء عدم التصعيد',' — للعلم فقط',' — حتى إشعار آخر',' — وشكراً',' — خارج نطاق العمل',' — تم الحفظ',' — بدون تجديد تلقائي'];const jokes=prefixes.flatMap(p=>memes.flatMap(m=>endings.map(e=>p+': '+m+e)));const prompts=['If nobody knew about your achievements, what would you still pursue?','What does a meaningful ordinary day look like?','Which belief have you changed recently?','What is the difference between loyalty and self-abandonment?','What would you choose if you did not need to impress anyone?'];const badges=['Future CEO','Boundary Queen','The Thinker','Rest Rebel','Sokr’s Human','Academic Weapon','Human First','Peace Treaty','Plot Twist'];const activities=['Read a poem','Take a walk','Watch a film scene and reflect','Make coffee without your phone','Play with Sokr','Call a friend','Listen to a new song','Visit a bookshop'];const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.createElement('section');root.id='universe';root.innerHTML=`<div class="uhead"><small>YOUR PRIVATE DIGITAL WORLD</small><h2>The Hadeer Universe</h2><p>Ambition without self-abandonment.</p><p id="uBackupNote" hidden></p><select id="uMode">${Object.keys(modes).map(x=>`<option>${x}</option>`).join('')}</select><p id="uVoice"></p><button data-act="voice">Consult the board</button><button data-act="joke">🚨 أنا جبت آخري</button><p id="uJoke" aria-live="polite"></p></div><div class="ugrid">
+<article><h3>🐾 Sokr’s room</h3><div id="uPet" class="upet"><svg viewBox="0 0 240 150" role="img" aria-label="White cartoon kitten in a cozy room"><rect width="240" height="150" rx="12" fill="#f0d9c5"/><rect y="106" width="240" height="44" fill="#d4a785"/><rect x="14" y="16" width="52" height="56" rx="5" fill="#a6d9e8" stroke="#fff" stroke-width="5"/><path d="M40 18V70M16 44H64" stroke="white" stroke-width="3"/><ellipse cx="123" cy="126" rx="77" ry="12" fill="#c58f91"/><path d="M145 111Q190 119 179 85" fill="none" stroke="#fafafa" stroke-width="13" stroke-linecap="round"/><ellipse cx="122" cy="105" rx="38" ry="25" fill="#fff" stroke="#dbcbd0"/><path d="M86 63L91 32L112 48Q125 43 138 48L158 32L162 65" fill="white" stroke="#dbcbd0" stroke-width="2"/><path d="M94 40L96 57L107 49M155 40L151 57L141 49" fill="#efb1bd"/><ellipse cx="124" cy="72" rx="39" ry="29" fill="white"/><ellipse cx="109" cy="70" rx="4" ry="6" fill="#54675d"/><ellipse cx="140" cy="70" rx="4" ry="6" fill="#54675d"/><path d="M120 80L128 80L124 84Z" fill="#e8a0b0"/><path d="M124 84q-5 6-10 1m10-1q5 6 10 1" fill="none" stroke="#7a6570" stroke-width="1.5"/></svg></div><p id="uCoins"></p><button data-act="feed">Feed</button><button data-act="play">Play</button><button data-act="nap">Nap together</button><select id="uItem"><option>Executive chair</option><option>MBA cap</option><option>Cozy bed</option><option>CFI certificate</option><option>Festive sweater</option></select><button data-act="buy">Unlock · 3 coins</button><p id="uPetMsg"></p><p id="uItems"></p></article>
+<article><h3>🏛 Personal credit committee</h3><input id="uRequest" placeholder="Request (e.g. overtime)"><input id="uCost" placeholder="Cost to your energy"><input id="uMitigant" placeholder="Mitigant / boundary"><button data-act="approve">Approve</button><button data-act="decline">Decline</button><button data-act="conditional">Conditional</button><p id="uDecision"></p></article>
+<article><h3>📚 Intellectual salon</h3><p id="uQuestion"></p><button data-act="question">New question</button><select id="uKind"><option>Philosophy</option><option>Book</option><option>Film / character</option><option>Changed opinion</option><option>Quote</option><option>Unsent email</option><option>Personal museum</option><option>Parallel universe</option></select><textarea id="uEntry" placeholder="Your private thoughts"></textarea><button data-act="entry">Save to collection</button><div id="uEntries"></div></article>
+<article><h3>📊 Personal financial statements</h3><p>Self-worth is not subject to impairment.</p><input id="uAsset" placeholder="Assets: what supports me"><input id="uLiability" placeholder="Liabilities: obligations to release"><input id="uIncome" placeholder="Emotional income / energy inflow"><input id="uExpense" placeholder="Emotional expense / energy outflow"><button data-act="balance">Save reflection</button><div id="uBalance"></div></article>
+<article><h3>🎯 Achievements</h3><p>Celebrate anything. No lost streaks.</p><select id="uBadge">${badges.map(x=>`<option>${x}</option>`).join('')}</select><button data-act="badge">Celebrate achievement</button><button data-act="victory">🎉 Victory!</button><p id="uBadges"></p></article>
+<article><h3>🎂 Chapter 36</h3><p id="uBirthday"></p><p id="uChallenge"></p><textarea id="uCapsule" placeholder="Letter to your future self"></textarea><button data-act="capsule">Seal birthday letter</button><button data-act="openCapsule">Open letter</button><p id="uCapsuleMsg"></p></article>
+<article><h3>🎲 Office survival kit</h3><div id="uBingo"></div><button data-act="resetBingo">Reset bingo</button><select id="uTranslate"><option>I cannot do everyone’s job</option><option>This deadline is unrealistic</option><option>We need a decision, not another meeting</option><option>This is outside my authority</option></select><button data-act="translate">Corporate translator</button><p id="uTranslation"></p><button data-act="plot">Plot twist</button><p id="uPlot"></p></article>
+<article><h3>⚖ Decision simulator</h3><input id="uOptionA" placeholder="Option A"><input id="uOptionB" placeholder="Option B"><label>Rate each 0–10 for impact and effort</label><div class="uratings">${['A impact','A effort','B impact','B effort'].map((x,i)=>`<label>${x}<input id="uRate${i}" type="number" min="0" max="10" value="5"></label>`).join('')}</div><button data-act="simulate">Compare</button><p id="uResult"></p><button data-act="energy">Energy bankruptcy mode</button><p id="uEnergy"></p></article>
+<article><h3>🗓 Permanent weekly planner</h3><input type="date" id="uWeek"><button data-act="week">Open / generate week</button><div id="uWeekTasks"></div><input id="uTask" placeholder="Add a personal task"><button data-act="task">Add task</button><h4>Learning milestones</h4><label>CFI core courses (0–9)<input type="number" id="uCfi" min="0" max="9"></label><label>Basel III progress (%)<input type="number" id="uBasel" min="0" max="100"></label><label>MBA milestones completed<input type="number" id="uMba" min="0"></label><button data-act="learning">Save learning progress</button></article>
+<article><h3>✨ Weekly Life Wrapped</h3><div id="uWrapped"></div><button data-act="wrapped">Refresh summary</button><button data-act="export">Export universe backup</button><label>Restore backup<input type="file" id="uImport" accept="application/json"></label><p id="uStatus" role="status"></p></article></div>`;
+const app=document.querySelector('.app');document.getElementById('openingOverlay')?.classList.add('hide');const shell=document.createElement('main');shell.id='universeHome';app.before(shell);shell.append(root);const nav=document.createElement('nav');nav.id='universeNav';nav.innerHTML='<button id="homeU">✨ My Universe</button><button id="homeP">📅 Weekly planner</button>';shell.before(nav);const bottom=document.querySelector('.bottom-nav');function view(planner){shell.hidden=planner;app.hidden=!planner;if(bottom)bottom.hidden=!planner;document.body.classList.toggle('planner-view',planner);document.getElementById('openingOverlay')?.classList.add('hide');document.documentElement.scrollTop=0;document.body.scrollTop=0}document.getElementById('homeU').onclick=()=>view(false);document.getElementById('homeP').onclick=()=>view(true);view(false);const shortcuts=document.createElement('div');shortcuts.className='uShortcuts';root.querySelectorAll('.ugrid article').forEach(card=>{const b=document.createElement('button');b.textContent=card.querySelector('h3').textContent;b.onclick=()=>card.scrollIntoView({behavior:'smooth',block:'start'});shortcuts.append(b)});root.querySelector('.uhead').after(shortcuts);const cards=[...root.querySelectorAll('.ugrid article')];const rooms=['Sokr’s apartment','Credit committee','Intellectual salon','Personal balance sheet','Achievement gallery','Birthday studio','Office survival kit','Decision lab','Weekly planning','Life Wrapped'];const descriptions=['Play, nap and decorate','Approve your own boundaries','Books, films and big questions','Where your energy goes','Celebrate the little things','Chapter 36','Bingo and corporate diplomacy','Explore your options','Learning and weekly history','Reflect and back up'];const icons=['🐈','🏛️','📚','📊','🏆','🎂','🎲','⚖️','🗓️','✨'];shortcuts.replaceChildren();const back=document.createElement('button');back.textContent='← All rooms';back.className='uBack';back.hidden=true;shortcuts.after(back);function openRoom(i){cards.forEach((c,j)=>c.hidden=j!==i);shortcuts.hidden=true;back.hidden=false;cards[i].scrollIntoView({block:'nearest'});}function home(){cards.forEach(c=>c.hidden=true);shortcuts.hidden=false;back.hidden=true;}back.onclick=home;cards.forEach((c,i)=>{const b=document.createElement('button');b.className='roomTile';b.innerHTML=`<span class="roomIcon">${icons[i]}</span><strong>${rooms[i]}</strong><small>${descriptions[i]}</small>`;b.onclick=()=>openRoom(i);shortcuts.append(b)});home();document.getElementById('homeU').addEventListener('click',home);const css=document.createElement('style');css.textContent=`#universe{--u:#192b49;--ua:#d8b16a;margin:18px 0;color:#202637;font:15px system-ui}#universe .uhead{background:var(--u);color:white;border-radius:22px;padding:24px}#universe h2{font-size:28px;margin:8px 0}#universe h3{font-size:17px;margin:0 0 12px}#universe p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}#universe .ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:12px}#universe article{background:#fff;color:#202637;border:1px solid #ddd;border-top:4px solid var(--ua);border-radius:16px;padding:16px;min-width:0}#universe button,.uLaunch{background:var(--u,#192b49);color:white;border:1px solid var(--ua,#d8b16a);border-radius:10px;padding:9px 12px;margin:3px;cursor:pointer;font:inherit}#universe .uhead button{background:var(--ua);color:#202637}#universe input:not([type=checkbox]),#universe select,#universe textarea{display:block;width:100%;box-sizing:border-box;margin:7px 0;padding:9px;border:1px solid #b9bec7;border-radius:8px;background:white;color:#202637;font:inherit}#universe textarea{min-height:85px}#universe .upet{font-size:65px;text-align:center;background:#f7e8d8;border-radius:15px;padding:20px}#universe .uratings{display:grid;grid-template-columns:1fr 1fr;gap:6px}#uBingo{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}#uBingo button{font-size:11px;padding:7px 2px;margin:0}#uBingo button[aria-pressed=true]{background:#31745c}#uWeekTasks label{display:block;padding:5px;overflow-wrap:anywhere}#universe .uentry{border-top:1px solid #ddd;padding:8px 0} .uconfetti{position:fixed;z-index:99999;pointer-events:none;top:10%;left:50%;font-size:40px;animation:ufall 1.5s forwards}@keyframes ufall{to{transform:translate(var(--dx),75vh) rotate(300deg);opacity:0}}`;document.head.append(css);
+let week='2026-11-29';const weekStart=v=>{let d=new Date(v+'T12:00:00');if(isNaN(d))return '2026-11-29';d.setDate(d.getDate()-d.getDay());return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const currentWeek=()=>weekStart(new Date().toISOString().slice(0,10));const ensure=()=>s.weeks[week]??=(['Choose weekly priorities','Plan MBA commitments','Schedule CFI study','Protect a rest block','Enjoy time with Sokr','Reflect on the week'].map(t=>({t,done:false})));const bingo=['Circle back','Alignment','Quick call','Urgent','Take offline','As discussed','Action plan','Synergy','Follow up'];const drawWeek=()=>{$('uWeek').value=week;$('uWeekTasks').innerHTML=ensure().map((t,i)=>`<label><input type="checkbox" data-task="${i}" ${t.done?'checked':''}> ${esc(t.t)}</label>`).join('')};const draw=()=>{{const g=window.cfiGet?.();if(g){s.cfi=g.done;s.basel=Math.round(g.pct)}}root.style.setProperty('--u',modes[s.mode]?.[0]||modes.CEO[0]);root.style.setProperty('--ua',modes[s.mode]?.[1]||modes.CEO[1]);$('uMode').value=s.mode;document.body.dataset.universeMode=s.mode;document.body.style.setProperty('--theme',modes[s.mode]?.[0]||modes.CEO[0]);document.body.style.setProperty('--accent',modes[s.mode]?.[1]||modes.CEO[1]);$('uCoins').textContent=s.coins+' joy coins';$('uPet').dataset.accessory=s.items.map(x=>({'Executive chair':'🪑','MBA cap':'🎓','Cozy bed':'🛏️','CFI certificate':'📜','Festive sweater':'🧣'}[x]||'')).join(' ');$('uItems').textContent='Unlocked: '+(s.items.join(', ')||'nothing yet');$('uBadges').textContent=s.badges.join(' · ')||'Your celebrations will appear here.';$('uEntries').innerHTML=s.entries.slice(-10).reverse().map(e=>`<div class="uentry"><strong>${esc(e.kind)}</strong> <small>${esc(e.date)}</small><p>${esc(e.text)}</p></div>`).join('');$('uBalance').textContent=s.balance||'';$('uBingo').innerHTML=bingo.map((x,i)=>`<button data-bingo="${i}" aria-pressed="${(s.bingo||[]).includes(i)}">${x}</button>`).join('');$('uCfi').value=s.cfi;$('uBasel').value=s.basel;$('uMba').value=s.mba;drawWeek();};const say=(id,t)=>$(id).textContent=t;const celebrate=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<18;i++){let e=document.createElement('span');e.className='uconfetti';e.textContent=pick(['✨','🎉','⭐']);e.style.setProperty('--dx',`${(Math.random()-.5)*90}vw`);document.body.append(e);setTimeout(()=>e.remove(),1600)}};const wrapped=()=>{let a=ensure();say('uWrapped',`${week} · ${a.filter(x=>x.done).length}/${a.length} weekly tasks completed\n${s.entries.filter(e=>e.date>=week&&e.date<new Date(new Date(week+'T12:00:00').getTime()+7*86400000).toISOString().slice(0,10)).length} reflections recorded\n${s.badges.length} lifetime achievements · ${s.pet.length} lifetime Sokr moments\nCFI: ${s.cfi}/9 · MBA milestones: ${s.mba}`+(()=>{const p=window.plannerWeekStats?.(week);return p?`\n\n📅 Planner this week: ${p.done}/${p.total} tasks · ${p.study}h study · ${p.classes}/${p.classTotal} classes · ${p.prayers} prayers logged${p.sleep?` · ${p.sleep.toFixed(1)}h avg sleep`:''}${p.wins?` · ${p.wins} wins`:''}`:'\n\n📅 No planner data for this week yet.'})())};
+const actions={voice:()=>{let v=pick(voices);say('uVoice',v.join(' — '))},joke:()=>say('uJoke',pick(jokes)),feed:()=>pet('Fed virtual Sokr. She approves.'),play:()=>pet('Sokr zoomies activated!'),nap:()=>pet('Sokr is curled up beside you.'),buy:()=>{let x=$('uItem').value;if(s.items.includes(x))return say('uPetMsg','Already unlocked!');if(s.coins<3)return say('uPetMsg','Play, feed or nap to earn joy coins.');s.coins-=3;s.items.push(x);say('uPetMsg','Unlocked '+x);$('uPet').dataset.accessory=({'Executive chair':'🪑','MBA cap':'🎓','Cozy bed':'🛏️','CFI certificate':'📜','Festive sweater':'🧣'}[x])},approve:()=>decision('Approved — protect tomorrow’s energy.'),decline:()=>decision('Declined — insufficient emotional liquidity.'),conditional:()=>decision('Conditional — 30-minute tenor, no automatic renewal.'),question:()=>say('uQuestion',pick(prompts)),entry:()=>{let t=$('uEntry').value.trim();if(t){s.entries.push({kind:$('uKind').value,text:t,date:date()});$('uEntry').value=''}},balance:()=>{s.balance=['Asset','Liability','Income','Expense'].map(x=>x+': '+$('u'+x).value).join('\n')},badge:()=>{let x=$('uBadge').value;if(!s.badges.includes(x))s.badges.push(x);celebrate()},victory:celebrate,capsule:()=>{s.capsule=$('uCapsule').value;$('uCapsule').value='';say('uCapsuleMsg','Saved locally; opens on 12 December 2026.')},openCapsule:()=>say('uCapsuleMsg',new Date()>=new Date(2026,11,12)?s.capsule||'No letter saved.':'Not yet — birthday unlock is 12 December.'),resetBingo:()=>s.bingo=[],translate:()=>say('uTranslation',['I suggest assigning ownership to the relevant teams.','Could we agree a feasible timeline based on available capacity?','May we confirm the decision and accountable owner before scheduling further discussion?','This requires approval from the appropriate authority.'][$('uTranslate').selectedIndex]),plot:()=>say('uPlot',pick(activities)),simulate:()=>{let n=[0,1,2,3].map(i=>Math.max(0,Math.min(10,Number($('uRate'+i).value)||0)));say('uResult',`${$('uOptionA').value||'A'}: ${n[0]-n[1]} net score\n${$('uOptionB').value||'B'}: ${n[2]-n[3]} net score\nIllustrative impact minus effort; consider values and uncertainty too.`)},energy:()=>{s.low=!s.low;say('uEnergy',s.low?'Essentials only: meals, hydration, necessary commitments, rest. Optional weekly tasks hidden.':'Normal planning restored.');},week:()=>{week=weekStart($('uWeek').value);drawWeek()},task:()=>{let t=$('uTask').value.trim();if(t){ensure().push({t,done:false});$('uTask').value=''}},learning:()=>{s.cfi=Math.min(9,Math.max(0,Math.floor(Number($('uCfi').value)||0)));s.basel=Math.min(100,Math.max(0,Number($('uBasel').value)||0));s.mba=Math.max(0,Math.floor(Number($('uMba').value)||0));window.cfiSet?.(s.cfi,s.basel)},wrapped,export:()=>{let b=new Blob([JSON.stringify({universe:s,planner:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('hp_')).map(k=>[k,localStorage.getItem(k)]))},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='universe-backup.json';a.click();window.markBackup?.();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}};function pet(t){$('uPet').classList.remove('petBounce');void $('uPet').offsetWidth;$('uPet').classList.add('petBounce');s.coins++;s.pet.push({date:date(),text:t});say('uPetMsg',t)}function decision(t){let v=[$('uRequest').value,$('uCost').value,$('uMitigant').value].filter(Boolean).join(' · ');say('uDecision',t);s.entries.push({kind:'Committee decision',text:v+' — '+t,date:date()})}root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.act&&actions[b.dataset.act]){actions[b.dataset.act]();save();draw();$('uWeekTasks').hidden=!!s.low;wrapped()}else if(b.dataset.bingo!==undefined){let i=Number(b.dataset.bingo);s.bingo??=[];s.bingo=s.bingo.includes(i)?s.bingo.filter(x=>x!==i):[...s.bingo,i];if([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>a.every(x=>s.bingo.includes(x))))celebrate();save();draw()}});root.addEventListener('change',e=>{if(e.target.id==='uMode'){s.mode=e.target.value;save();draw()}if(e.target.dataset.task!==undefined){ensure()[Number(e.target.dataset.task)].done=e.target.checked;save();wrapped()}});$('uImport').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!v.universe||!Array.isArray(v.universe.entries)||!Array.isArray(v.universe.badges)||!Array.isArray(v.universe.items)||!Array.isArray(v.universe.pet)||!v.universe.weeks)throw Error();if(!confirm('Replace current Universe data with this backup?'))return;s=v.universe;save();draw();wrapped();say('uStatus','Universe restored. Original planner backup is included in export but not restored automatically.')}catch{say('uStatus','Invalid backup.')}};window.universeAddCoins=n=>{s.coins+=n;save();draw()};window.universeWrapped=()=>{try{wrapped()}catch(e){}};window.universeSync=()=>{draw();wrapped()};week=currentWeek();draw();wrapped();actions.voice();actions.question();$('uWeekTasks').hidden=!!s.low;window.updateBackupBanner?.();let now=new Date(),birthday=new Date(2026,11,12),days=Math.ceil((birthday-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);say('uBirthday',days>0?days+' days until 12 December':days===0?'Happy birthday! 🎉':'Chapter 36 is here.');say('uChallenge',activities[((days%activities.length)+activities.length)%activities.length]);if(days===0)celebrate();
+})();
+</script>
+<style>body:not(.planner-view){max-width:none;background:linear-gradient(135deg,var(--theme,#192b49),#151827);color:#fff;padding-bottom:25px}body.planner-view{max-width:430px}#universeNav{position:sticky;top:0;background:#141827;z-index:99}#universeHome{max-width:1150px;padding:20px 24px 60px}#universe .uhead{background:linear-gradient(120deg,var(--u),#202333);border:1px solid #ffffff25;padding:32px;box-shadow:0 12px 40px #0002}#universe .uhead h2{font-size:clamp(28px,5vw,48px);letter-spacing:-1.5px}#universe .uhead small{letter-spacing:3px;color:var(--ua)}#universe .uhead select{max-width:280px}.uShortcuts{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}.uShortcuts .roomTile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:20px;min-height:145px;border-radius:18px!important;background:#ffffff!important;border:0!important;box-shadow:0 8px 20px #0002;transition:transform .2s}.roomTile:hover{transform:translateY(-4px)}.roomTile .roomIcon{font-size:32px}.roomTile strong{font-size:17px}.roomTile small{font-size:13px;color:#58616e}#universe .ugrid{display:block}#universe article{max-width:760px;margin:12px auto;padding:24px;border-radius:22px}#universe article h3{font-size:25px}#universe .upet{padding:8px;position:relative}#universe .upet svg{width:min(100%,440px);display:block;margin:auto}#universe .upet:after{content:attr(data-accessory);display:block;font-size:32px}.petBounce svg{animation:petbounce .6s ease}@keyframes petbounce{50%{transform:translateY(-8px) rotate(-2deg)}}#universe .uBack{margin-top:15px}body[data-universe-mode="Soft Life"] .roomTile{background:#fff0f5!important}body[data-universe-mode="Aswan"] .roomTile{background:#fff5dc!important}body[data-universe-mode="Egyptian Chaos"] .roomTile{background:#fff4cf!important}body[data-universe-mode="Philosopher"] .roomTile{background:#f6eadb!important}body[data-universe-mode="Future Me 2030"] .roomTile{background:#eeeaff!important}@media(max-width:500px){#universeHome{padding:12px}#universe .uhead{padding:20px}.uShortcuts{grid-template-columns:1fr 1fr;gap:8px}.uShortcuts .roomTile{padding:12px;min-height:125px}.roomTile strong{font-size:14px}#universe article{padding:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}</style></body>
+</html>
